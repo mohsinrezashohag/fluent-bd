@@ -1,0 +1,11 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Allow esbuild (bundled by drizzle-kit) to run its install script so the CLI works.
+# @scarf/scarf is a transitive telemetry-only package — never run its postinstall.
+allowBuilds:
+  '@scarf/scarf': false
+  esbuild: true
+  # sharp is Next's optional image optimizer; the admin app doesn't use next/image, so skip its native build.
+  sharp: false

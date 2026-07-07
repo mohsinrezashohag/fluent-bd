@@ -1,0 +1,13 @@
+**/dist/**
+**/node_modules/**
+**/coverage/**
+**/.turbo/**
+pnpm-lock.yaml
+docs/**
+CLAUDE.md
+.claude/**
+db/migrations/**
+openapi/openapi.json
+packages/shared/src/generated/**
+**/.next/**
+**/next-env.d.ts

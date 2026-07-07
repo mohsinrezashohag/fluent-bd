@@ -1,0 +1,178 @@
+/* ============================================================
+   FluentBD Design System — Design Tokens
+   Drop-in CSS custom properties. No build step required.
+   Import once at the top of your global stylesheet:
+       @import "./tokens.css";
+   Then reference tokens as var(--token-name) anywhere.
+   ============================================================ */
+
+:root {
+  /* ----------------------------------------------------------
+     1. COLOR — BRAND
+     ---------------------------------------------------------- */
+  --color-primary:            #0E4A37; /* Forest — primary actions, hero bands, active nav */
+  --color-primary-strong:     #0A3829; /* Forest Deep — pressed/hover on primary, gradients */
+  --color-primary-soft:       #16624A; /* lighter forest for eyebrows / subtle accents */
+  --color-secondary:          #3FB95B; /* Lime — brand mark, positive accents, progress */
+  --color-accent:             #E6E600; /* Citron — high-emphasis CTA (use sparingly) */
+  --color-ink:                #0B0B0B; /* near-black — dark sections, footer */
+
+  /* ----------------------------------------------------------
+     2. COLOR — SURFACES & BACKGROUNDS
+     ---------------------------------------------------------- */
+  --color-bg:                 #F1F4F2; /* app/page background */
+  --color-surface:            #FFFFFF; /* cards, panels, inputs */
+  --color-surface-2:          #F7F9F8; /* paper — subtle raised/inset surface */
+  --color-surface-3:          #F2F5F3; /* chips, icon wells, inactive tabs */
+  --color-surface-mint:       #E7F4EC; /* brand tint — soft CTA bg, highlight rows */
+  --color-surface-cream:      #F4F1E4; /* warm tint — optional alt section */
+
+  /* ----------------------------------------------------------
+     3. COLOR — TEXT
+     ---------------------------------------------------------- */
+  --color-text:               #15201B; /* primary text */
+  --color-text-body:          #404B46; /* long-form paragraph text */
+  --color-text-muted:         #5F6B66; /* secondary text, labels, captions */
+  --color-text-faint:         #94A29C; /* tertiary text, placeholders, meta */
+  --color-text-on-primary:    #FFFFFF; /* text on forest/ink surfaces */
+
+  /* ----------------------------------------------------------
+     4. COLOR — LINES
+     ---------------------------------------------------------- */
+  --color-border:             #E6EAE8; /* default control/card border */
+  --color-border-strong:      #DCE3DF; /* swatch frames, emphasized dividers */
+  --color-divider:            #EEF1EF; /* in-card hairline separators */
+
+  /* ----------------------------------------------------------
+     5. COLOR — SEMANTIC (foreground + tint background pairs)
+     ---------------------------------------------------------- */
+  --color-success:            #1F9D55;
+  --color-success-bg:         #E3F5EA;
+  --color-warning:            #9A7B12;
+  --color-warning-bg:         #FBF3D9;
+  --color-danger:             #D43A33;
+  --color-danger-bg:          #FBE6E5;
+
+  /* Session-mode accents (domain-specific) */
+  --color-video:              #5B5BD6;
+  --color-video-bg:           #EEEEFB;
+  --color-audio:              #178A78;
+  --color-audio-bg:           #E4F5F1;
+
+  /* Misc accents */
+  --color-star:               #E6B800; /* rating stars */
+  --color-chart-bar:          #9DD4B2; /* default chart fill (primary = highlight bar) */
+
+  /* ----------------------------------------------------------
+     6. TYPOGRAPHY — FAMILIES
+     ---------------------------------------------------------- */
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* ----------------------------------------------------------
+     7. TYPOGRAPHY — SIZE SCALE  (px values; rem-friendly)
+     ---------------------------------------------------------- */
+  --text-display-xl: 76px;  /* hero H1 (clamp on mobile, see handoff) */
+  --text-display:    56px;  /* section display headline */
+  --text-h1:         36px;
+  --text-h2:         28px;
+  --text-h3:         22px;
+  --text-h4:         18px;
+  --text-body-lg:    18px;
+  --text-body:       16px;
+  --text-body-sm:    14px;
+  --text-caption:    13px;
+  --text-mono:       12px;  /* eyebrow / spec labels */
+
+  /* ----------------------------------------------------------
+     8. TYPOGRAPHY — WEIGHTS
+     ---------------------------------------------------------- */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-display:  800; /* Sora display / wordmark */
+
+  /* ----------------------------------------------------------
+     9. TYPOGRAPHY — LINE HEIGHT & TRACKING
+     ---------------------------------------------------------- */
+  --leading-tight:   1.0;   /* large display */
+  --leading-snug:    1.2;   /* headings */
+  --leading-normal:  1.5;   /* UI text */
+  --leading-relaxed: 1.65;  /* paragraphs */
+
+  --tracking-display: -0.035em; /* big Sora headings */
+  --tracking-tight:   -0.02em;  /* headings */
+  --tracking-normal:  0;
+  --tracking-mono:    0.12em;   /* eyebrow labels (uppercase) */
+
+  /* ----------------------------------------------------------
+     10. SPACING SCALE  (4px base)
+     ---------------------------------------------------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+
+  /* ----------------------------------------------------------
+     11. RADII
+     ---------------------------------------------------------- */
+  --radius-sm:   8px;   /* chips, tags, small wells */
+  --radius-md:   12px;  /* inputs, small cards */
+  --radius-lg:   16px;  /* cards */
+  --radius-xl:   18px;  /* panels */
+  --radius-2xl:  24px;  /* feature panels, hero */
+  --radius-pill: 999px; /* buttons, tabs, badges, avatars-as-pill */
+
+  /* ----------------------------------------------------------
+     12. ELEVATION (shadows)
+     ---------------------------------------------------------- */
+  --shadow-flat:    0 1px 2px rgba(16, 40, 30, 0.06);
+  --shadow-card:    0 6px 18px rgba(16, 40, 30, 0.05);
+  --shadow-raised:  0 6px 18px rgba(16, 40, 30, 0.08);
+  --shadow-overlay: 0 18px 40px rgba(16, 40, 30, 0.16);
+  --shadow-popover: 0 12px 30px rgba(0, 0, 0, 0.20);
+
+  /* Focus ring (primary) — apply as box-shadow on :focus-visible */
+  --ring-primary: 0 0 0 3px rgba(14, 74, 55, 0.12);
+  --ring-accent:  0 0 0 4px rgba(63, 185, 91, 0.30);
+
+  /* ----------------------------------------------------------
+     13. Z-INDEX
+     ---------------------------------------------------------- */
+  --z-base:     0;
+  --z-sticky:   100;  /* sticky top nav */
+  --z-dropdown: 200;
+  --z-overlay:  800;  /* modal/scrim */
+  --z-popover:  900;  /* map popups, menus */
+  --z-toast:    1000;
+
+  /* ----------------------------------------------------------
+     14. BREAKPOINTS (reference values — use in @media manually,
+         since custom properties can't be used in media queries)
+         --bp-sm 480 / --bp-md 768 / --bp-lg 1024 / --bp-xl 1280
+     ---------------------------------------------------------- */
+  --bp-sm:  480px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+
+  --container-max: 1280px; /* page content max-width */
+}
+
+/* ============================================================
+   WEBFONTS
+   Mobile-first / low-data note: load only the weights you use.
+   The system needs Sora {600,700,800}, Hanken Grotesk {400,500,600,700},
+   JetBrains Mono {400,700}. Prefer self-hosted woff2 + font-display:swap.
+   Google Fonts equivalent (one request, subset to latin):
+
+   @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+   See handoff spec §"Fonts & performance" before shipping.
+   ============================================================ */

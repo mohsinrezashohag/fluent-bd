@@ -1,0 +1,578 @@
+@import "../../../../packages/shared/ui/tokens.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* shadcn's dark variant is class-based, so OS dark-mode never auto-themes shadcn primitives —
+   the light forest theme stays stable until a real dark theme is wired (later). */
+@custom-variant dark (&:is(.dark *));
+
+/* Point the design-token font families at the self-hosted next/font faces (see app/fonts.ts).
+   The named families remain as graceful fallbacks until a face swaps in. */
+:root {
+  --font-display: var(--font-display-loaded), "Sora", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-body: var(--font-body-loaded), "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-loaded), "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo",
+    monospace;
+}
+
+/* ============================================================
+   shadcn/ui ↔ FluentBD design tokens
+   shadcn's semantic theme variables are mapped onto the FluentBD tokens
+   (packages/shared/ui/tokens.css) so shadcn primitives render in the forest
+   palette and FluentBD radii — never default slate. Edit the tokens, not here.
+   ============================================================ */
+:root {
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-text-on-primary);
+  /* secondary = a neutral surface; the handoff reserves lime/citron as accents, never a fill behind text */
+  --secondary: var(--color-surface-3);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface-3);
+  --muted-foreground: var(--color-text-muted);
+  /* accent = subtle hover/active surface (dropdown item hover, ghost hover) — mint, not citron */
+  --accent: var(--color-surface-mint);
+  --accent-foreground: var(--color-primary);
+  --destructive: var(--color-danger);
+  --destructive-foreground: var(--color-text-on-primary);
+  --border: var(--color-border);
+  --input: var(--color-border);
+  --ring: var(--color-primary);
+  /* base radius (FluentBD card radius); the scale below derives sm/md/lg/xl to match the token scale */
+  --radius: var(--radius-lg);
+}
+
+/* The `inline` keyword makes Tailwind use these values directly in utilities without emitting
+   same-named :root custom properties, so the FluentBD color and radius tokens of the same name
+   are never clobbered (no circular references) and existing plain-CSS components keep their
+   forest colours. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+}
+
+@layer base {
+  /* shadcn primitives use the `border` utility for width and take their colour from here. */
+  * {
+    border-color: var(--border);
+  }
+}
+
+/* Preflight compatibility: this app predates Tailwind and relies on UA defaults for raw headings
+   that Preflight resets. Re-assert them (unlayered → wins over Preflight's `base` layer; the
+   design-system heading classes below still win by specificity, so nothing visible changes). */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: revert;
+  font-weight: revert;
+  margin: revert;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-strong);
+}
+
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+}
+
+/* ---- App shell (mobile: top bar + bottom tabs · desktop: top bar + top nav) ---- */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-bg);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-h4);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.brand:hover {
+  color: var(--color-text);
+}
+
+/* Desktop top-nav — hidden on mobile (the bottom tab bar takes over below md). */
+.topnav {
+  display: none;
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-4);
+  padding-bottom: 88px; /* clears the fixed mobile tab bar */
+}
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.tab-item {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0 10px;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+.tab-item span:first-child {
+  font-size: var(--text-h4);
+}
+
+.tab-item-active {
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+/* ---- Cards / lists ---- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  width: 100%;
+}
+
+.auth-card {
+  max-width: 420px;
+}
+
+.card + .card {
+  margin-top: var(--space-3);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.page-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.section-title {
+  margin: var(--space-5) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.toolbar {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* ---- Forms ---- */
+.field {
+  display: block;
+  width: 100%;
+  margin: var(--space-2) 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+
+.field::placeholder {
+  color: var(--color-text-faint);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--ring-primary);
+}
+
+.field-label {
+  display: block;
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--color-primary-strong);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-primary);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  background: var(--color-primary);
+}
+
+.btn-ghost {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+  width: auto;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-body-sm);
+}
+
+.btn-ghost:hover {
+  background: var(--color-surface-mint);
+}
+
+.btn-ghost:disabled:hover {
+  background: var(--color-surface);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  border: 0;
+  color: var(--color-text-on-primary);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger);
+  filter: brightness(0.93);
+}
+
+.btn-sm {
+  width: auto;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-caption);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-surface-mint);
+}
+
+.chip-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.chip-active:hover {
+  background: var(--color-primary-strong);
+}
+
+/* ---- Text / status ---- */
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-body-sm);
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: var(--text-caption);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+}
+
+.badge-ok {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.badge-warn {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.badge-danger {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.badge-muted {
+  color: var(--color-text-muted);
+  background: var(--color-surface-3);
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-faint);
+}
+
+.dot-on {
+  background: var(--color-secondary);
+}
+
+/* ---- Stat tiles (progress / wallet) ---- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+}
+
+.stat-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-body-sm);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-bold);
+  margin-top: var(--space-1);
+}
+
+/* Modals now use the shadcn/ui Dialog (see components/Modal.tsx); the old .modal* rules were removed. */
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: var(--text-body-sm);
+}
+
+.checkbox-row input {
+  width: auto;
+  accent-color: var(--color-primary);
+}
+
+/* ---- Lesson room ---- */
+.lesson-stage {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.lesson-timer {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 40px; /* one-off display size */
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Responsive: tablet / desktop ---- */
+@media (min-width: 768px) {
+  .appbar {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .topnav-item {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .topnav-item:hover {
+    background: var(--color-surface-mint);
+    color: var(--color-primary);
+  }
+
+  .topnav-item-active {
+    background: var(--color-surface-mint);
+    color: var(--color-primary);
+    font-weight: var(--weight-bold);
+  }
+
+  .app-content {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .tabbar {
+    display: none;
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+}

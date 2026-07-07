@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "entitlements_seat_member_uq" ON "entitlements" USING btree ("source_org_subscription_id","owner_user_id") WHERE "entitlements"."kind" = 'seat' and "entitlements"."deleted_at" is null;

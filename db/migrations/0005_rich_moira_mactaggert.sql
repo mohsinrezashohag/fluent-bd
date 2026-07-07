@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "reviews_session_rater_uq" ON "reviews" USING btree ("session_id","rater_user_id");

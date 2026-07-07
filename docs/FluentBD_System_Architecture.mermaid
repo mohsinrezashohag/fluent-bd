@@ -1,0 +1,93 @@
+flowchart TB
+    subgraph CLIENTS["Client surfaces (one shared API)"]
+        M["Mobile app<br/>Flutter · learner + tutor"]
+        W["Web app<br/>React/Next · learner + tutor"]
+        B["Back-office / ERP<br/>React/Next · staff (RBAC)"]
+    end
+
+    GW["API Gateway<br/>auth · rate-limit · routing · /api/v1"]
+
+    M --> GW
+    W --> GW
+    B --> GW
+
+    subgraph API["API plane — modular monolith (bounded contexts)"]
+        direction LR
+        ID["Identity<br/>users · roles · KYC"]
+        CAT["Catalogue<br/>tracks · markets · products"]
+        CUR["Curriculum<br/>lessons · certificates"]
+        MAT["Matching<br/>presence · bookings"]
+        SES["Sessions<br/>live · AI · group"]
+        PAY["Wallet & Payments<br/>ledger · txns"]
+        POUT["Payouts<br/>earnings · runs"]
+        ENG["Engagement<br/>notif · referrals"]
+        B2B["B2B<br/>orgs · seats"]
+        ADM["Platform/Admin<br/>RBAC · audit · flags"]
+        RPT["Reporting/BI<br/>read models"]
+    end
+
+    GW --> API
+
+    subgraph PLANES["Specialised planes"]
+        RT["Realtime / Media plane<br/>WebRTC signalling · SFU · recording"]
+        AI["AI plane (Stage 2)<br/>STT · LLM · TTS · band scorer"]
+        ASYNC["Async plane<br/>outbox workers · queue"]
+    end
+
+    SES --> RT
+    SES --> AI
+    API -->|emit events| OUTBOX[("Outbox events")]
+    OUTBOX --> ASYNC
+    ASYNC --> ENG
+    ASYNC --> POUT
+    ASYNC --> RPT
+
+    subgraph ADAPTERS["Provider abstraction (swap-able, per-market)"]
+        PADP["Payment adapter<br/>(collection)"]
+        DADP["Disbursement adapter<br/>(tutor payouts)"]
+        SADP["SMS / OTP adapter"]
+        MADP["Media adapter"]
+        AADP["AI vendor adapters (Stage 2)"]
+    end
+
+    PAY --> PADP
+    POUT --> DADP
+    ID --> SADP
+    RT --> MADP
+    AI --> AADP
+
+    subgraph DATA["Data plane"]
+        PG[("PostgreSQL<br/>transactional truth + ledger")]
+        RD[("Redis<br/>cache · presence · queue")]
+        OS[("Object store + CDN<br/>recordings · KYC · content")]
+        DW[("Analytics store<br/>(later)")]
+    end
+
+    API --> PG
+    API --> RD
+    RT --> OS
+    AI --> OS
+    RPT --> DW
+
+    subgraph EXT["External services"]
+        AGG["Payment aggregator<br/>bKash · Nagad · Rocket · cards"]
+        PAYRAIL["Payout rail<br/>bKash Disbursement · bank"]
+        ACC["Accounting system<br/>GL / tax (Phase 2)"]
+        SMS["SMS provider"]
+        PUSH["Push (FCM/APNs)"]
+    end
+
+    PADP --> AGG
+    DADP --> PAYRAIL
+    SADP --> SMS
+    ENG --> PUSH
+    PAY -. daily sync .-> ACC
+
+    classDef client fill:#1F6FEB,stroke:#1B2733,color:#fff
+    classDef plane fill:#EAF2FB,stroke:#1F6FEB,color:#1B2733
+    classDef ext fill:#FFF6E5,stroke:#E0A800,color:#1B2733
+    classDef data fill:#F0F4F7,stroke:#566573,color:#1B2733
+    class M,W,B client
+    class RT,AI,ASYNC plane
+    class AGG,ACC,SMS,PUSH,PAYRAIL ext
+    class PG,RD,OS,DW data

@@ -1,0 +1,119 @@
+%% FluentBD — Level-1 Data Flow Diagram (DFD)
+%% Shapes:  stadium = external actor   rounded = process   cylinder = data store   hexagon-ish (amber) = external service
+flowchart TB
+    %% ========== External actors ==========
+    LRN(["Learner<br/>mobile / web"])
+    TUT(["Tutor"])
+    ORG(["B2B Org admin"])
+    STF(["Staff / Admin"])
+
+    %% ========== External services ==========
+    GW(["Payment gateway<br/>bKash · Nagad · Rocket · cards"])
+    DIS(["Disbursement rail<br/>bKash payout · bank"])
+    SMS(["SMS / Push providers"])
+    AIP(["AI providers — Stage 2<br/>STT · LLM · TTS"])
+
+    %% ========== Processes ==========
+    P1("1. Auth and Onboarding")
+    P2("2. Discovery and Matching")
+    P3("3. Session Delivery<br/>live · AI Stage 2")
+    P4("4. Feedback and Progress")
+    P5("5. Wallet, Top-up and Charging")
+    P6("6. Tutor Payouts")
+    P7("7. B2B Billing")
+    P8("8. Notifications")
+    P9("9. Admin, Reporting and Reconciliation")
+
+    %% ========== Data stores ==========
+    D1[("D1 Identity<br/>users · profiles · KYC")]
+    D2[("D2 Catalogue<br/>tracks · products · markets")]
+    D3[("D3 Matching<br/>presence · bookings")]
+    D4[("D4 Sessions<br/>sessions · feedback · reviews")]
+    D5[("D5 Ledger and Wallet<br/>accounts · entries · wallets")]
+    D6[("D6 Payments<br/>txns · invoices · entitlements")]
+    D7[("D7 Earnings and Payouts")]
+    D8[("D8 Engagement<br/>notif · referrals · progress")]
+    D9[("D9 Organizations and seats")]
+    DX[("D10 Audit and Outbox events")]
+
+    %% ========== Auth ==========
+    LRN -->|phone, OTP| P1
+    TUT -->|application, KYC| P1
+    P1 <-->|credentials, profile| D1
+    P1 -->|catalogue, goals| D2
+    P1 -->|OTP, welcome| P8
+
+    %% ========== Matching ==========
+    LRN -->|search, filters| P2
+    P2 -->|tutor list, availability| LRN
+    TUT -->|online status, slots| P2
+    P2 <-->|presence, bookings| D3
+    P2 -->|favourite-online alert| P8
+
+    %% ========== Session ==========
+    LRN -->|start, join lesson| P3
+    TUT <-->|live media| P3
+    AIP <-->|audio, text, voice| P3
+    P3 <-->|session, recording| D4
+    P3 -->|lesson minutes| P5
+    P3 -->|completed session| P4
+
+    %% ========== Feedback and progress ==========
+    AIP -->|feedback, band| P4
+    P4 <-->|feedback, band| D4
+    P4 -->|progress update| D8
+    P4 -->|progress| LRN
+
+    %% ========== Wallet, billing, charging ==========
+    LRN -->|top-up, buy pack| P5
+    P5 -->|payment request| GW
+    GW -->|paid webhook| P5
+    P5 <-->|wallet credit, entitlement| D6
+    P5 <-->|ledger entries| D5
+    P5 -->|receipt| LRN
+    P5 -->|charge revenue plus payable| D5
+    P5 -->|earning accrued| D7
+
+    %% ========== Tutor payouts ==========
+    P6 <-->|earnings, runs| D7
+    P6 <-->|debit payable| D5
+    P6 -->|payout instruction| DIS
+    DIS -->|payout result| P6
+    P6 -->|earnings, payout| TUT
+
+    %% ========== B2B billing ==========
+    ORG -->|buy seats| P7
+    P7 -->|invoice, payment| GW
+    P7 <-->|invoice, entitlements| D6
+    P7 <-->|orgs, subscriptions| D9
+    P7 -->|invoice, usage| ORG
+
+    %% ========== Notifications ==========
+    P8 -->|SMS, push| SMS
+    SMS -->|delivery status| P8
+    P8 <-->|notifications, devices| D8
+
+    %% ========== Admin, reporting, reconciliation ==========
+    STF <-->|vetting, moderation, finance| P9
+    P9 -->|approve tutor| D1
+    P9 <-->|reconciliation, KPIs| D5
+    P9 -->|read invoices| D6
+    P9 -->|read payouts| D7
+    P9 -->|read sessions| D4
+
+    %% ========== Events (decoupling seam) ==========
+    P3 -.->|events| DX
+    P5 -.->|events| DX
+    P6 -.->|events| DX
+    P7 -.->|events| DX
+    DX -.->|consume| P9
+
+    %% ========== Styling ==========
+    classDef entity fill:#1F6FEB,stroke:#1B2733,color:#ffffff
+    classDef proc fill:#EAF2FB,stroke:#1F6FEB,color:#1B2733
+    classDef store fill:#F0F4F7,stroke:#566573,color:#1B2733
+    classDef ext fill:#FFF6E5,stroke:#E0A800,color:#1B2733
+    class LRN,TUT,ORG,STF entity
+    class GW,DIS,SMS,AIP ext
+    class P1,P2,P3,P4,P5,P6,P7,P8,P9 proc
+    class D1,D2,D3,D4,D5,D6,D7,D8,D9,DX store

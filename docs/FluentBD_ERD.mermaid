@@ -1,0 +1,258 @@
+erDiagram
+    MARKETS ||--o{ USERS : "based in"
+    MARKETS ||--o{ PRODUCTS : "prices in"
+    MARKETS ||--o{ ORGANIZATIONS : hosts
+    LANGUAGES ||--o{ TRACKS : "available in"
+    LANGUAGES ||--o{ LESSONS : "written in"
+
+    TRACKS ||--o{ LESSONS : contains
+    TRACKS ||--o{ TUTOR_TRACKS : "taught via"
+    TRACKS ||--o{ PRODUCTS : "priced as"
+    TRACKS ||--o{ SESSIONS : scopes
+    TRACKS ||--o{ CERTIFICATES : awards
+
+    USERS ||--o{ USER_ROLES : has
+    USERS ||--o| LEARNER_PROFILES : "is learner"
+    USERS ||--o| TUTOR_PROFILES : "is tutor"
+    USERS ||--o{ KYC_RECORDS : verifies
+    USERS ||--o| WALLETS : owns
+    USERS ||--o{ SESSIONS : "joins as learner"
+    USERS ||--o{ SESSION_PARTICIPANTS : "participates"
+    USERS ||--o{ BOOKINGS : books
+    USERS ||--o{ REVIEWS : writes
+    USERS ||--o{ REPORTS : files
+    USERS ||--o{ CERTIFICATES : earns
+    USERS ||--o{ PAYMENT_TRANSACTIONS : pays
+    USERS ||--o{ PURCHASES : makes
+    USERS ||--o{ TUTOR_EARNINGS : "earns as tutor"
+    USERS ||--o{ PAYOUTS : "receives as tutor"
+    USERS ||--o{ ORG_MEMBERS : "member of"
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ REFERRALS : refers
+    USERS ||--o{ FAVOURITES : "favourites (learner)"
+    USERS ||--o{ FAVOURITES : "favourited (tutor)"
+
+    TUTOR_PROFILES ||--o{ TUTOR_TRACKS : teaches
+    TUTOR_PROFILES ||--o{ TUTOR_VERIFICATIONS : "vetted by"
+    TUTOR_PROFILES ||--o{ TUTOR_AVAILABILITY : "open at"
+
+    SESSIONS ||--o{ SESSION_PARTICIPANTS : includes
+    SESSIONS ||--o| SESSION_FEEDBACK : produces
+    SESSIONS ||--o{ SESSION_EXERCISES : assigns
+    SESSIONS ||--o{ REVIEWS : rated_by
+    SESSIONS ||--o| TUTOR_EARNINGS : accrues
+
+    WALLETS ||--o{ LEDGER_ENTRIES : records
+    LEDGER_ACCOUNTS ||--o{ LEDGER_ENTRIES : "posts to"
+    PAYMENT_TRANSACTIONS ||--o| PURCHASES : settles
+    PRODUCTS ||--o{ PURCHASES : "sold as"
+    PURCHASES ||--o| ENTITLEMENTS : grants
+    USERS ||--o{ ENTITLEMENTS : holds
+
+    PAYOUT_RUNS ||--o{ PAYOUTS : batches
+    KYC_RECORDS ||--o{ PAYOUTS : "authorises"
+    PAYOUTS ||--o{ TUTOR_EARNINGS : settles
+
+    USERS ||--o{ INVOICES : "billed (learner)"
+    ORGANIZATIONS ||--o{ INVOICES : "billed (org)"
+    INVOICES ||--o{ INVOICE_LINE_ITEMS : contains
+    INVOICES ||--o| PAYMENT_TRANSACTIONS : "paid by"
+    USERS ||--o| LEARNER_PROGRESS : tracks
+
+    ORGANIZATIONS ||--o{ ORG_MEMBERS : employs
+    ORGANIZATIONS ||--o{ ORG_SUBSCRIPTIONS : buys
+    ORG_SUBSCRIPTIONS ||--o| INVOICES : "billed via"
+    ORG_SUBSCRIPTIONS ||--o{ ENTITLEMENTS : "issues seats"
+
+    USERS {
+        uuid id PK
+        string phone "unique"
+        string display_name
+        string locale
+        uuid market_id FK
+        string status
+        jsonb metadata
+    }
+    TUTOR_PROFILES {
+        uuid user_id PK
+        string status
+        int verified_band
+        uuid accent_id FK
+        float rating_avg
+        jsonb metadata
+    }
+    TUTOR_VERIFICATIONS {
+        uuid id PK
+        uuid tutor_id FK
+        string kind
+        int ai_band_estimate
+        string decision
+        jsonb metadata
+    }
+    LEARNER_PROFILES {
+        uuid user_id PK
+        uuid primary_goal_id FK
+        uuid self_level_id FK
+        uuid parent_user_id FK
+    }
+    TRACKS {
+        uuid id PK
+        string code "unique"
+        string name
+        uuid language_id FK
+        string status
+    }
+    LESSONS {
+        uuid id PK
+        uuid track_id FK
+        uuid language_id FK
+        int sequence
+        int version
+        string status
+    }
+    SESSIONS {
+        uuid id PK
+        string type
+        uuid track_id FK
+        uuid learner_user_id FK
+        uuid tutor_user_id FK
+        int duration_sec
+        string mode
+        string status
+        jsonb metadata
+    }
+    SESSION_FEEDBACK {
+        uuid id PK
+        uuid session_id FK
+        int predicted_band
+        jsonb criteria
+        uuid language_id FK
+    }
+    WALLETS {
+        uuid id PK
+        uuid owner_user_id FK
+        string currency
+        bigint balance_cached_minor
+    }
+    LEDGER_ENTRIES {
+        uuid id PK
+        uuid txn_group_id
+        uuid account_id FK
+        uuid wallet_id FK
+        string direction
+        bigint amount_minor
+        string currency
+        string entry_type
+        string ref_type
+        uuid ref_id
+        string idempotency_key
+    }
+    PAYMENT_TRANSACTIONS {
+        uuid id PK
+        uuid user_id FK
+        string provider
+        string aggregator_ref
+        bigint amount_minor
+        string currency
+        string status
+        string idempotency_key
+    }
+    PRODUCTS {
+        uuid id PK
+        string type
+        uuid track_id FK
+        uuid market_id FK
+        bigint price_minor
+        string currency
+        bool is_active
+    }
+    TUTOR_EARNINGS {
+        uuid id PK
+        uuid tutor_user_id FK
+        uuid session_id FK
+        uuid payout_id FK
+        int minutes
+        bigint net_minor
+        string currency
+        string status
+    }
+    PAYOUTS {
+        uuid id PK
+        uuid run_id FK
+        uuid tutor_user_id FK
+        bigint amount_minor
+        string method
+        string status
+    }
+    ORGANIZATIONS {
+        uuid id PK
+        string name
+        uuid market_id FK
+        string status
+    }
+    OUTBOX_EVENTS {
+        uuid id PK
+        string aggregate_type
+        uuid aggregate_id
+        string event_type
+        jsonb payload
+        timestamp published_at
+    }
+    MARKETS {
+        uuid id PK
+        string code "unique"
+        string currency
+        uuid default_language_id FK
+    }
+    LANGUAGES {
+        uuid id PK
+        string code "unique"
+        string name
+    }
+    ENTITLEMENTS {
+        uuid id PK
+        uuid owner_user_id FK
+        string kind
+        uuid source_purchase_id FK
+        uuid source_org_subscription_id FK
+        int remaining_units
+        timestamp expires_at
+        string status
+    }
+    INVOICES {
+        uuid id PK
+        string payer_type
+        uuid payer_id
+        string number "unique"
+        string currency
+        bigint subtotal_minor
+        bigint tax_minor
+        bigint total_minor
+        string status
+        string pdf_ref
+    }
+    INVOICE_LINE_ITEMS {
+        uuid id PK
+        uuid invoice_id FK
+        string description
+        int quantity
+        bigint unit_price_minor
+        bigint amount_minor
+        float tax_rate
+    }
+    ORG_SUBSCRIPTIONS {
+        uuid id PK
+        uuid org_id FK
+        int seats
+        string plan
+        uuid invoice_id FK
+        string status
+    }
+    LEARNER_PROGRESS {
+        uuid id PK
+        uuid learner_user_id FK
+        uuid track_id FK
+        int streak_days
+        int predicted_band
+        jsonb totals
+    }

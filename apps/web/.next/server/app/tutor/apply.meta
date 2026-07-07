@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(tutor)/layout,_N_T_/(tutor)/tutor/layout,_N_T_/(tutor)/tutor/apply/layout,_N_T_/(tutor)/tutor/apply/page,_N_T_/tutor/apply"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KHR1dG9yKQ/tutor/apply/__PAGE__",
+    "/!KHR1dG9yKQ/tutor/apply",
+    "/!KHR1dG9yKQ/tutor",
+    "/!KHR1dG9yKQ",
+    "/_index",
+    "/_head"
+  ]
+}

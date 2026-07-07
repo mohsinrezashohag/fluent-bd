@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(pnpm --filter api add -D drizzle-kit \"@types/pg\" dotenv 2>&1)",
+      "PowerShell(pnpm --filter api typecheck 2>&1)",
+      "PowerShell($env:DATABASE_URL = \"postgresql://fluentbd:fluentbd@localhost:5432/fluentbd\"; pnpm --filter api exec drizzle-kit generate --name catalogue_identity 2>&1 | Select-Object -Last 30)",
+      "PowerShell($env:DATABASE_URL = \"postgresql://fluentbd:fluentbd@localhost:5432/fluentbd\"; pnpm --filter api exec drizzle-kit generate --name b2b_platform_engagement 2>&1 | Select-Object -Last 22)",
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(32\\).toString\\('hex'\\)\\)\")",
+      "PowerShell(pnpm db:migrate 2>&1)",
+      "PowerShell($env:DATABASE_URL = \"postgresql://postgres:7654321@localhost:5432/fluentbd\"; pnpm --filter api add -D tsx 2>&1 | Select-Object -Last 6)",
+      "PowerShell(pnpm --filter api start)",
+      "PowerShell(pnpm format 2>&1)",
+      "PowerShell(pnpm --filter api build 2>&1)",
+      "PowerShell(pnpm --filter api openapi:generate 2>&1)",
+      "Bash(pnpm --filter @fluentbd/shared build)",
+      "Bash(sleep 8 && tail -5 \"/c/Users/mohsi/AppData/Local/Temp/claude/c--Users-mohsi-Desktop-FluentBD/e437565d-891b-4c6b-ba11-e206897eb902/tasks/b97sgpmdv.output\" 2>/dev/null || echo \"\\(no output\\)\")",
+      "Read(//c/Users/mohsi/AppData/Local/Temp/claude/c--Users-mohsi-Desktop-FluentBD/e437565d-891b-4c6b-ba11-e206897eb902/tasks/**)",
+      "PowerShell(pnpm --filter \"@fluentbd/admin\" add -D typescript \"@types/node\" \"@types/react\" \"@types/react-dom\" vitest 2>&1 | Select-Object -Last 8; Write-Output \"exit=$LASTEXITCODE\")",
+      "Bash(nohup pnpm --filter \"@fluentbd/admin\" dev -- -p 3001)",
+      "Bash(echo \"admin_pid=$!\")",
+      "PowerShell(foreach \\($p in @\\(3000,3001\\)\\) { $c = Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue; if \\($c\\) { Write-Output \"port $p : LISTENING \\(pid $\\($c[0].OwningProcess\\)\\)\" } else { Write-Output \"port $p : free\" } })",
+      "PowerShell(pnpm --filter \"@fluentbd/web\" typecheck 2>&1 | Select-String -Pattern \"error TS|\\\\.tsx?\\\\\\(\" | Select-Object -First 40; Write-Output \"typecheck_exit=$LASTEXITCODE\")"
+    ]
+  }
+}

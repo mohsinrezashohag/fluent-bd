@@ -1,0 +1,6702 @@
+{
+  "components": {
+    "schemas": {
+      "AccentDto": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "label"
+        ],
+        "type": "object"
+      },
+      "AddFavouriteDto": {
+        "properties": {
+          "tutorId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tutorId"
+        ],
+        "type": "object"
+      },
+      "AddMemberDto": {
+        "properties": {
+          "role": {
+            "description": "Defaults to `learner` when omitted.",
+            "enum": [
+              "admin",
+              "learner"
+            ],
+            "type": "string"
+          },
+          "userId": {
+            "description": "The user to add — a reference to identity.users by id, stored as a plain UUID (no FK; §7).",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "type": "object"
+      },
+      "AdminUserViewDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "displayName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "marketId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "roles": {
+            "description": "Coarse account roles (learner|tutor|parent|staff).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "description": "Account status: active | suspended | deleted.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "phone",
+          "email",
+          "displayName",
+          "status",
+          "roles",
+          "marketId",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "ApiErrorDto": {
+        "properties": {
+          "code": {
+            "description": "Machine-readable error code, e.g. `wallet_insufficient_funds`.",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "message": {
+            "description": "Human-readable error message.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "ApiErrorEnvelopeDto": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorDto"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      },
+      "AuditLogViewDto": {
+        "properties": {
+          "action": {
+            "description": "Action code, e.g. user.suspended, tutor_verification.approved.",
+            "type": "string"
+          },
+          "actorUserId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "after": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "before": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "targetId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "targetType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "actorUserId",
+          "action",
+          "targetType",
+          "targetId",
+          "before",
+          "after",
+          "ip",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "AuthSessionDto": {
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/AuthUserDto"
+          }
+        },
+        "required": [
+          "access",
+          "refresh",
+          "user"
+        ],
+        "type": "object"
+      },
+      "AuthUserDto": {
+        "properties": {
+          "displayName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "locale": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended",
+              "deleted"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "phone",
+          "displayName",
+          "locale",
+          "status",
+          "roles"
+        ],
+        "type": "object"
+      },
+      "AvailabilitySlotDto": {
+        "properties": {
+          "endsAt": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "startsAt",
+          "endsAt"
+        ],
+        "type": "object"
+      },
+      "AvailabilitySlotViewDto": {
+        "properties": {
+          "endsAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "startsAt",
+          "endsAt"
+        ],
+        "type": "object"
+      },
+      "AvailabilityViewDto": {
+        "properties": {
+          "onlineNow": {
+            "type": "boolean"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/AvailabilitySlotViewDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "onlineNow",
+          "slots"
+        ],
+        "type": "object"
+      },
+      "BookingViewDto": {
+        "properties": {
+          "durationMin": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "learnerUserId": {
+            "type": "string"
+          },
+          "scheduledStart": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tutorUserId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tutorUserId",
+          "learnerUserId",
+          "scheduledStart",
+          "durationMin",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ChargeResultDto": {
+        "properties": {
+          "alreadyCharged": {
+            "description": "True on an idempotent replay (the session was already charged).",
+            "type": "boolean"
+          },
+          "fundedByEntitlement": {
+            "description": "True when the lesson was funded by an entitlement/seat rather than the money wallet.",
+            "type": "boolean"
+          },
+          "txnGroupId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txnGroupId",
+          "fundedByEntitlement",
+          "alreadyCharged"
+        ],
+        "type": "object"
+      },
+      "CreateBookingDto": {
+        "properties": {
+          "durationMin": {
+            "maximum": 180,
+            "minimum": 15,
+            "type": "number"
+          },
+          "scheduledStart": {
+            "description": "Lesson start time (ISO-8601). Must be in the future (enforced in the service).",
+            "type": "string"
+          },
+          "tutorId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tutorId",
+          "scheduledStart",
+          "durationMin"
+        ],
+        "type": "object"
+      },
+      "CreateOrgDto": {
+        "properties": {
+          "marketId": {
+            "description": "Market the org belongs to — a cross-context catalogue id, stored as a plain UUID (no FK; §7).",
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 160,
+            "minLength": 2,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreatePayoutRunDto": {
+        "properties": {
+          "scheduledFor": {
+            "type": "string"
+          },
+          "tutorUserId": {
+            "description": "Pay just this tutor; omit to pay all tutors with accrued earnings.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CreateReportDto": {
+        "properties": {
+          "reason": {
+            "description": "Why it's being reported.",
+            "maxLength": 1000,
+            "minLength": 3,
+            "type": "string"
+          },
+          "targetId": {
+            "description": "The flagged object's id (a UUID in its owning context; existence not checked here, §7).",
+            "format": "uuid",
+            "type": "string"
+          },
+          "targetType": {
+            "description": "Polymorphic target kind — one of the known flaggable types (TD §0.5/§2.6).",
+            "enum": [
+              "session",
+              "user",
+              "review"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetType",
+          "targetId",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "CreateSessionDto": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "video",
+              "audio"
+            ],
+            "type": "string"
+          },
+          "trackId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "tutorId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tutorId",
+          "mode"
+        ],
+        "type": "object"
+      },
+      "CreateSubscriptionDto": {
+        "properties": {
+          "period": {
+            "description": "Billing period — determines the seat validity window.",
+            "enum": [
+              "monthly",
+              "quarterly",
+              "annual"
+            ],
+            "type": "string"
+          },
+          "plan": {
+            "description": "Plan label (free-form in the pilot; priced by seat count).",
+            "maxLength": 60,
+            "minLength": 2,
+            "type": "string"
+          },
+          "seats": {
+            "description": "Number of seats (capacity) to buy.",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "seats",
+          "plan",
+          "period"
+        ],
+        "type": "object"
+      },
+      "CreateSubscriptionResultDto": {
+        "properties": {
+          "invoice": {
+            "$ref": "#/components/schemas/InvoiceSummaryDto"
+          },
+          "paymentTransactionId": {
+            "type": "string"
+          },
+          "redirectUrl": {
+            "type": "string"
+          },
+          "subscription": {
+            "$ref": "#/components/schemas/SubscriptionDto"
+          }
+        },
+        "required": [
+          "subscription",
+          "invoice",
+          "redirectUrl",
+          "paymentTransactionId"
+        ],
+        "type": "object"
+      },
+      "CreateTutorApplicationDto": {
+        "properties": {
+          "accentId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "bio": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "headline": {
+            "maxLength": 120,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DecideKycDto": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "approved",
+              "rejected"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "type": "object"
+      },
+      "DecideVerificationDto": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "approved",
+              "rejected"
+            ],
+            "type": "string"
+          },
+          "kidsApproved": {
+            "type": "boolean"
+          },
+          "notes": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "verifiedBand": {
+            "description": "IELTS band to stamp on approval (0–9, half-band steps). Required when approving.",
+            "maximum": 9,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "type": "object"
+      },
+      "DecisionViewDto": {
+        "properties": {
+          "tutor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TutorDecisionViewDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/VerificationViewDto"
+          }
+        },
+        "required": [
+          "verification",
+          "tutor"
+        ],
+        "type": "object"
+      },
+      "EarningViewDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "feeMinor": {
+            "type": "number"
+          },
+          "grossMinor": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "netMinor": {
+            "description": "What the tutor earns: gross − platform fee.",
+            "type": "number"
+          },
+          "payoutId": {
+            "description": "Set once this earning is settled by a payout run.",
+            "nullable": true,
+            "type": "string"
+          },
+          "rateMinor": {
+            "type": "number"
+          },
+          "sessionId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "description": "accrued | paid | held | reversed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sessionId",
+          "minutes",
+          "rateMinor",
+          "grossMinor",
+          "feeMinor",
+          "netMinor",
+          "currency",
+          "status",
+          "payoutId",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "EarningsSummaryDto": {
+        "properties": {
+          "accruedNetMinor": {
+            "description": "Net owed but not yet paid.",
+            "type": "number"
+          },
+          "currency": {
+            "nullable": true,
+            "type": "string"
+          },
+          "heldNetMinor": {
+            "description": "Net withheld from payout (e.g. KYC pending).",
+            "type": "number"
+          },
+          "paidNetMinor": {
+            "description": "Net already settled via payouts.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "accruedNetMinor",
+          "paidNetMinor",
+          "heldNetMinor",
+          "currency"
+        ],
+        "type": "object"
+      },
+      "EndResultDto": {
+        "properties": {
+          "charge": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChargeResultDto"
+              }
+            ],
+            "description": "Present only when ending a `completed` session with billable minutes."
+          },
+          "refund": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RefundResultDto"
+              }
+            ],
+            "description": "Present only on the `failed` auto-refund / explicit refund path."
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionViewDto"
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "type": "object"
+      },
+      "EndSessionDto": {
+        "properties": {
+          "outcome": {
+            "description": "`completed` (normal end → charge) or `failed` (technical failure → auto-refund).",
+            "enum": [
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EntitlementDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "lesson_pack | pass | bundle | seat.",
+            "type": "string"
+          },
+          "remainingUnits": {
+            "description": "Remaining lessons for a pack; null for a pass/seat (unlimited within its period).",
+            "nullable": true,
+            "type": "number"
+          },
+          "sourcePurchaseId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "remainingUnits",
+          "expiresAt",
+          "status",
+          "sourcePurchaseId",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "GatewaySettlementDto": {
+        "properties": {
+          "paidCount": {
+            "type": "number"
+          },
+          "paidMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "paidCount",
+          "paidMinor"
+        ],
+        "type": "object"
+      },
+      "InvoiceDetailDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "issuedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "lineItems": {
+            "items": {
+              "$ref": "#/components/schemas/InvoiceLineItemDto"
+            },
+            "type": "array"
+          },
+          "number": {
+            "type": "string"
+          },
+          "paidAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "payerId": {
+            "type": "string"
+          },
+          "payerType": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotalMinor": {
+            "type": "number"
+          },
+          "taxMinor": {
+            "type": "number"
+          },
+          "totalMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "payerType",
+          "payerId",
+          "currency",
+          "subtotalMinor",
+          "taxMinor",
+          "totalMinor",
+          "status",
+          "issuedAt",
+          "paidAt",
+          "createdAt",
+          "lineItems"
+        ],
+        "type": "object"
+      },
+      "InvoiceDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "issuedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "paidAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "payerId": {
+            "type": "string"
+          },
+          "payerType": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotalMinor": {
+            "type": "number"
+          },
+          "taxMinor": {
+            "type": "number"
+          },
+          "totalMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "payerType",
+          "payerId",
+          "currency",
+          "subtotalMinor",
+          "taxMinor",
+          "totalMinor",
+          "status",
+          "issuedAt",
+          "paidAt",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "InvoiceLineItemDto": {
+        "properties": {
+          "amountMinor": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPriceMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "description",
+          "quantity",
+          "unitPriceMinor",
+          "amountMinor"
+        ],
+        "type": "object"
+      },
+      "InvoiceSummaryDto": {
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "totalMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "currency",
+          "totalMinor",
+          "status"
+        ],
+        "type": "object"
+      },
+      "JoinTokenViewDto": {
+        "properties": {
+          "expiresAt": {
+            "description": "ISO-8601 expiry of the join token.",
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "url",
+          "expiresAt",
+          "roomId"
+        ],
+        "type": "object"
+      },
+      "LedgerAccountBalanceDto": {
+        "properties": {
+          "balanceMinor": {
+            "type": "number"
+          },
+          "code": {
+            "type": "string"
+          },
+          "currency": {
+            "nullable": true,
+            "type": "string"
+          },
+          "entryCount": {
+            "type": "number"
+          },
+          "kind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "kind",
+          "currency",
+          "balanceMinor",
+          "entryCount"
+        ],
+        "type": "object"
+      },
+      "LedgerAccountsDto": {
+        "properties": {
+          "accounts": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerAccountBalanceDto"
+            },
+            "type": "array"
+          },
+          "integrity": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerIntegrityDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "accounts",
+          "integrity"
+        ],
+        "type": "object"
+      },
+      "LedgerEntryDto": {
+        "properties": {
+          "amountMinor": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "debit",
+              "credit"
+            ],
+            "type": "string"
+          },
+          "entryType": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "refId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "refType": {
+            "nullable": true,
+            "type": "string"
+          },
+          "txnGroupId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "txnGroupId",
+          "direction",
+          "amountMinor",
+          "currency",
+          "entryType",
+          "refType",
+          "refId",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "LedgerIntegrityDto": {
+        "properties": {
+          "balanced": {
+            "type": "boolean"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "sumMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "currency",
+          "sumMinor",
+          "balanced"
+        ],
+        "type": "object"
+      },
+      "LedgerTopupSummaryDto": {
+        "properties": {
+          "topupCount": {
+            "type": "number"
+          },
+          "topupMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "topupCount",
+          "topupMinor"
+        ],
+        "type": "object"
+      },
+      "LogoutResultDto": {
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ],
+        "type": "object"
+      },
+      "MarkNotificationDto": {
+        "properties": {
+          "read": {
+            "description": "Mark read (default) or, with `false`, back to unread.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "MemberDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "orgId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orgId",
+          "userId",
+          "role",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "MetricsCountDto": {
+        "properties": {
+          "active": {
+            "type": "number"
+          },
+          "completed": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "MetricsDto": {
+        "properties": {
+          "arpuMinor": {
+            "type": "number"
+          },
+          "costPerLessonMinor": {
+            "type": "number"
+          },
+          "costPerLessonPlaceholder": {
+            "type": "boolean"
+          },
+          "learners": {
+            "$ref": "#/components/schemas/MetricsCountDto"
+          },
+          "lessons": {
+            "$ref": "#/components/schemas/MetricsCountDto"
+          },
+          "period": {
+            "$ref": "#/components/schemas/MetricsPeriodDto"
+          },
+          "revenue": {
+            "$ref": "#/components/schemas/MetricsRevenueDto"
+          },
+          "tutors": {
+            "$ref": "#/components/schemas/MetricsTutorsDto"
+          }
+        },
+        "required": [
+          "period",
+          "learners",
+          "lessons",
+          "revenue",
+          "arpuMinor",
+          "tutors",
+          "costPerLessonMinor",
+          "costPerLessonPlaceholder"
+        ],
+        "type": "object"
+      },
+      "MetricsPeriodDto": {
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "MetricsRevenueDto": {
+        "properties": {
+          "currency": {
+            "nullable": true,
+            "type": "string"
+          },
+          "grossCollectedMinor": {
+            "type": "number"
+          },
+          "platformRevenueMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "currency",
+          "grossCollectedMinor",
+          "platformRevenueMinor"
+        ],
+        "type": "object"
+      },
+      "MetricsTutorsDto": {
+        "properties": {
+          "active": {
+            "type": "number"
+          },
+          "utilisation": {
+            "type": "number"
+          },
+          "verified": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "verified",
+          "active",
+          "utilisation"
+        ],
+        "type": "object"
+      },
+      "NotificationViewDto": {
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payload",
+          "id",
+          "channel",
+          "template",
+          "status",
+          "read",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "OrgDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "marketId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "marketId",
+          "status",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "OrgWithMembershipDto": {
+        "properties": {
+          "membership": {
+            "$ref": "#/components/schemas/MemberDto"
+          },
+          "org": {
+            "$ref": "#/components/schemas/OrgDto"
+          }
+        },
+        "required": [
+          "org",
+          "membership"
+        ],
+        "type": "object"
+      },
+      "OtpRequestResultDto": {
+        "properties": {
+          "expiresAt": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "resendAvailableAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "expiresAt",
+          "resendAvailableAt"
+        ],
+        "type": "object"
+      },
+      "OwnKycViewDto": {
+        "properties": {
+          "docType": {
+            "description": "nid | passport | driving_license.",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "description": "pending | approved | rejected.",
+            "type": "string"
+          },
+          "submittedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "docType",
+          "status",
+          "submittedAt"
+        ],
+        "type": "object"
+      },
+      "PaginationMetaDto": {
+        "properties": {
+          "limit": {
+            "description": "Page size applied to this result.",
+            "type": "number"
+          },
+          "next_cursor": {
+            "description": "Opaque cursor for the next page; null on the last page.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "next_cursor",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "PaymentInitiationDto": {
+        "properties": {
+          "paymentTransactionId": {
+            "type": "string"
+          },
+          "redirectUrl": {
+            "description": "Hosted gateway redirect URL (no card data on our servers — §6.5).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "redirectUrl",
+          "paymentTransactionId"
+        ],
+        "type": "object"
+      },
+      "PayoutDto": {
+        "properties": {
+          "amountMinor": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "disbursementProvider": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "processedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "providerRef": {
+            "nullable": true,
+            "type": "string"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tutorUserId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "runId",
+          "tutorUserId",
+          "amountMinor",
+          "currency",
+          "status",
+          "method",
+          "disbursementProvider",
+          "providerRef",
+          "processedAt"
+        ],
+        "type": "object"
+      },
+      "PayoutRunDto": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "payouts": {
+            "items": {
+              "$ref": "#/components/schemas/PayoutDto"
+            },
+            "type": "array"
+          },
+          "scheduledFor": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "totals": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "scheduledFor",
+          "totals",
+          "payouts"
+        ],
+        "type": "object"
+      },
+      "PayoutRunSummaryDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "failedCount": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "payoutCount": {
+            "type": "number"
+          },
+          "pendingCount": {
+            "type": "number"
+          },
+          "scheduledFor": {
+            "type": "string"
+          },
+          "sentCount": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "totals": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "scheduledFor",
+          "totals",
+          "payoutCount",
+          "pendingCount",
+          "sentCount",
+          "failedCount",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "PresenceViewDto": {
+        "properties": {
+          "online": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "online"
+        ],
+        "type": "object"
+      },
+      "ProductDto": {
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "languageId": {
+            "type": "string"
+          },
+          "marketId": {
+            "type": "string"
+          },
+          "minutes": {
+            "nullable": true,
+            "type": "number"
+          },
+          "period": {
+            "nullable": true,
+            "type": "string"
+          },
+          "priceMinor": {
+            "type": "number"
+          },
+          "taxRateBp": {
+            "nullable": true,
+            "type": "number"
+          },
+          "trackId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "payg | pass | bundle.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "trackId",
+          "marketId",
+          "languageId",
+          "minutes",
+          "priceMinor",
+          "currency",
+          "period",
+          "taxRateBp",
+          "isActive"
+        ],
+        "type": "object"
+      },
+      "ProgressStreakDto": {
+        "properties": {
+          "current": {
+            "type": "number"
+          },
+          "lastActiveOn": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "current",
+          "lastActiveOn"
+        ],
+        "type": "object"
+      },
+      "ProgressTotalsDto": {
+        "properties": {
+          "lessons": {
+            "type": "number"
+          },
+          "minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lessons",
+          "minutes"
+        ],
+        "type": "object"
+      },
+      "ProgressViewDto": {
+        "properties": {
+          "streak": {
+            "$ref": "#/components/schemas/ProgressStreakDto"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/ProgressTotalsDto"
+          },
+          "tracks": {
+            "items": {
+              "$ref": "#/components/schemas/TrackProgressDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "totals",
+          "streak",
+          "tracks"
+        ],
+        "type": "object"
+      },
+      "PurchaseDto": {
+        "properties": {
+          "productId": {
+            "description": "The product to buy (a `pass` or `bundle` product priced in minor units).",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "type": "object"
+      },
+      "ReceiptDetailDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "issuedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "lineItems": {
+            "items": {
+              "$ref": "#/components/schemas/ReceiptLineItemDto"
+            },
+            "type": "array"
+          },
+          "number": {
+            "type": "string"
+          },
+          "paidAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pdfRef": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotalMinor": {
+            "type": "number"
+          },
+          "taxMinor": {
+            "type": "number"
+          },
+          "totalMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "currency",
+          "subtotalMinor",
+          "taxMinor",
+          "totalMinor",
+          "status",
+          "issuedAt",
+          "paidAt",
+          "pdfRef",
+          "createdAt",
+          "lineItems"
+        ],
+        "type": "object"
+      },
+      "ReceiptDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "issuedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "paidAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pdfRef": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotalMinor": {
+            "type": "number"
+          },
+          "taxMinor": {
+            "type": "number"
+          },
+          "totalMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "currency",
+          "subtotalMinor",
+          "taxMinor",
+          "totalMinor",
+          "status",
+          "issuedAt",
+          "paidAt",
+          "pdfRef",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "ReceiptLineItemDto": {
+        "properties": {
+          "amountMinor": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPriceMinor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "quantity",
+          "unitPriceMinor",
+          "amountMinor"
+        ],
+        "type": "object"
+      },
+      "ReconciliationCurrencyDto": {
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "discrepancyMinor": {
+            "type": "number"
+          },
+          "gateway": {
+            "$ref": "#/components/schemas/GatewaySettlementDto"
+          },
+          "ledger": {
+            "$ref": "#/components/schemas/LedgerTopupSummaryDto"
+          },
+          "reconciled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "currency",
+          "gateway",
+          "ledger",
+          "discrepancyMinor",
+          "reconciled"
+        ],
+        "type": "object"
+      },
+      "ReconciliationDiscrepancyDto": {
+        "properties": {
+          "amountMinor": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "`unrecorded_settlement` (paid, not ledgered) or `orphan_ledger_topup` (ledgered, not paid).",
+            "type": "string"
+          },
+          "paymentTransactionId": {
+            "type": "string"
+          },
+          "txnGroupId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "amountMinor",
+          "currency"
+        ],
+        "type": "object"
+      },
+      "ReconciliationDto": {
+        "properties": {
+          "currencies": {
+            "items": {
+              "$ref": "#/components/schemas/ReconciliationCurrencyDto"
+            },
+            "type": "array"
+          },
+          "date": {
+            "type": "string"
+          },
+          "discrepancies": {
+            "items": {
+              "$ref": "#/components/schemas/ReconciliationDiscrepancyDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "currencies",
+          "discrepancies"
+        ],
+        "type": "object"
+      },
+      "RecordingViewDto": {
+        "properties": {
+          "recordingUrl": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "recordingUrl"
+        ],
+        "type": "object"
+      },
+      "RedeemReferralDto": {
+        "properties": {
+          "code": {
+            "description": "A referrer's share code (issued via GET /me/referral).",
+            "maxLength": 32,
+            "minLength": 4,
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "RefreshDto": {
+        "properties": {
+          "refresh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refresh"
+        ],
+        "type": "object"
+      },
+      "RefundResultDto": {
+        "properties": {
+          "alreadyRefunded": {
+            "type": "boolean"
+          },
+          "txnGroupId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "txnGroupId",
+          "alreadyRefunded"
+        ],
+        "type": "object"
+      },
+      "ReinstateUserDto": {
+        "properties": {
+          "note": {
+            "description": "Optional note explaining the reinstatement — recorded in the audit log (CLAUDE.md §10).",
+            "maxLength": 1000,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ReportViewDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "handledAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "handledBy": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "reporterUserId": {
+            "type": "string"
+          },
+          "status": {
+            "description": "Report status: open | actioned | dismissed.",
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "targetType": {
+            "description": "Polymorphic target type: session | user | review.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reporterUserId",
+          "targetType",
+          "targetId",
+          "reason",
+          "status",
+          "handledBy",
+          "handledAt",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "RequestOtpDto": {
+        "properties": {
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "type": "object"
+      },
+      "ResolveReportDto": {
+        "properties": {
+          "action": {
+            "description": "The terminal resolution: `actioned` (we acted) or `dismissed` (no action).",
+            "enum": [
+              "actioned",
+              "dismissed"
+            ],
+            "type": "string"
+          },
+          "note": {
+            "description": "Staff note explaining the decision — recorded in the audit log (CLAUDE.md §10).",
+            "maxLength": 1000,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "note"
+        ],
+        "type": "object"
+      },
+      "ResponseMetaDto": {
+        "properties": {
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "type": "object"
+      },
+      "ReviewViewDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "rateeUserId": {
+            "type": "string"
+          },
+          "raterUserId": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "text": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sessionId",
+          "raterUserId",
+          "rateeUserId",
+          "score",
+          "text",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "SessionViewDto": {
+        "properties": {
+          "durationSec": {
+            "type": "number"
+          },
+          "endedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "learnerUserId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "recordingUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "startedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "trackId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tutorUserId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "status",
+          "mode",
+          "learnerUserId",
+          "tutorUserId",
+          "trackId",
+          "startedAt",
+          "endedAt",
+          "durationSec",
+          "recordingUrl"
+        ],
+        "type": "object"
+      },
+      "SetAvailabilityDto": {
+        "properties": {
+          "onlineNow": {
+            "type": "boolean"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/AvailabilitySlotDto"
+            },
+            "maxItems": 100,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "SetPresenceDto": {
+        "properties": {
+          "online": {
+            "description": "Whether the tutor is available to take a lesson right now. Also refreshes last-seen.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "online"
+        ],
+        "type": "object"
+      },
+      "SimulatePaymentDto": {
+        "properties": {
+          "amountMinor": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "currency": {
+            "maxLength": 3,
+            "minLength": 3,
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "paid",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "reference": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "amountMinor",
+          "currency"
+        ],
+        "type": "object"
+      },
+      "StartedSessionDto": {
+        "properties": {
+          "join": {
+            "$ref": "#/components/schemas/JoinTokenViewDto"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionViewDto"
+          }
+        },
+        "required": [
+          "session",
+          "join"
+        ],
+        "type": "object"
+      },
+      "SubmitKycDto": {
+        "properties": {
+          "docType": {
+            "description": "Government identity document type.",
+            "enum": [
+              "nid",
+              "passport",
+              "driving_license"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "docType"
+        ],
+        "type": "object"
+      },
+      "SubmitReviewDto": {
+        "properties": {
+          "score": {
+            "description": "1–5 stars (the DB also CHECK-constrains the range).",
+            "maximum": 5,
+            "minimum": 1,
+            "type": "number"
+          },
+          "text": {
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "score"
+        ],
+        "type": "object"
+      },
+      "SubmitVerificationDto": {
+        "properties": {
+          "kind": {
+            "description": "`certificate` (a qualification document) or `assessment` (a recorded speaking assessment).",
+            "enum": [
+              "certificate",
+              "assessment"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "SubscriptionDto": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "invoiceId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "orgId": {
+            "type": "string"
+          },
+          "periodEnd": {
+            "nullable": true,
+            "type": "string"
+          },
+          "periodStart": {
+            "nullable": true,
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "seats": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orgId",
+          "seats",
+          "plan",
+          "periodStart",
+          "periodEnd",
+          "status",
+          "invoiceId"
+        ],
+        "type": "object"
+      },
+      "SuspendUserDto": {
+        "properties": {
+          "reason": {
+            "description": "Why the account is being suspended — recorded in the audit log (CLAUDE.md §10).",
+            "maxLength": 1000,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "TokenPairDto": {
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "refresh"
+        ],
+        "type": "object"
+      },
+      "TopupDto": {
+        "properties": {
+          "productId": {
+            "description": "The product to top up with (a `payg` product priced in minor units).",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "type": "object"
+      },
+      "TrackDto": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "languageId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "languageId",
+          "description",
+          "status"
+        ],
+        "type": "object"
+      },
+      "TrackProgressDto": {
+        "properties": {
+          "lessons": {
+            "type": "number"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "trackId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trackId",
+          "lessons",
+          "minutes"
+        ],
+        "type": "object"
+      },
+      "TutorCardViewDto": {
+        "properties": {
+          "accentId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "bio": {
+            "nullable": true,
+            "type": "string"
+          },
+          "headline": {
+            "nullable": true,
+            "type": "string"
+          },
+          "introVideoUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "kidsApproved": {
+            "type": "boolean"
+          },
+          "lastSeenAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "ratingAvg": {
+            "type": "string"
+          },
+          "ratingCount": {
+            "type": "number"
+          },
+          "trackIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "verifiedBand": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "headline",
+          "bio",
+          "accentId",
+          "verifiedBand",
+          "kidsApproved",
+          "ratingAvg",
+          "ratingCount",
+          "introVideoUrl",
+          "trackIds",
+          "online",
+          "lastSeenAt"
+        ],
+        "type": "object"
+      },
+      "TutorDecisionViewDto": {
+        "properties": {
+          "kidsApproved": {
+            "type": "boolean"
+          },
+          "status": {
+            "description": "Tutor status: pending | verified | suspended.",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "verifiedBand": {
+            "description": "IELTS band stamped on approval.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "status",
+          "verifiedBand",
+          "kidsApproved"
+        ],
+        "type": "object"
+      },
+      "TutorPayoutViewDto": {
+        "properties": {
+          "amountMinor": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "disbursementProvider": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "processedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "providerRef": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "description": "pending | sent | failed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "amountMinor",
+          "currency",
+          "status",
+          "method",
+          "disbursementProvider",
+          "providerRef",
+          "processedAt",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "TutorProfileViewDto": {
+        "properties": {
+          "accentId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "bio": {
+            "nullable": true,
+            "type": "string"
+          },
+          "headline": {
+            "nullable": true,
+            "type": "string"
+          },
+          "introVideoUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "kidsApproved": {
+            "type": "boolean"
+          },
+          "ratingAvg": {
+            "type": "string"
+          },
+          "ratingCount": {
+            "type": "number"
+          },
+          "status": {
+            "description": "pending | verified | suspended.",
+            "type": "string"
+          },
+          "trackIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "verifiedBand": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "status",
+          "headline",
+          "bio",
+          "accentId",
+          "introVideoUrl",
+          "kidsApproved",
+          "verifiedBand",
+          "ratingAvg",
+          "ratingCount",
+          "trackIds"
+        ],
+        "type": "object"
+      },
+      "TutorVerificationViewDto": {
+        "properties": {
+          "decidedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "decision": {
+            "description": "pending | approved | rejected.",
+            "type": "string"
+          },
+          "evidenceUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "certificate | assessment.",
+            "type": "string"
+          },
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tutorUserId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tutorUserId",
+          "kind",
+          "evidenceUrl",
+          "decision",
+          "decidedAt",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "UpdateTutorProfileDto": {
+        "properties": {
+          "accentId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "bio": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "headline": {
+            "maxLength": 120,
+            "type": "string"
+          },
+          "trackIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": "object"
+      },
+      "VerificationViewDto": {
+        "properties": {
+          "decidedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "decision": {
+            "description": "Decision: pending | approved | rejected.",
+            "type": "string"
+          },
+          "evidenceUrl": {
+            "description": "Signed URL to the submitted evidence.",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "Evidence kind: certificate | assessment.",
+            "type": "string"
+          },
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reviewerUserId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tutorUserId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tutorUserId",
+          "kind",
+          "evidenceUrl",
+          "decision",
+          "decidedAt",
+          "reviewerUserId",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "VerifyOtpDto": {
+        "properties": {
+          "code": {
+            "pattern": "^\\d{6}$",
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "code"
+        ],
+        "type": "object"
+      },
+      "WalletBalanceDto": {
+        "properties": {
+          "balanceMinor": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "currency",
+          "balanceMinor"
+        ],
+        "type": "object"
+      },
+      "WalletBalancesDto": {
+        "properties": {
+          "wallets": {
+            "items": {
+              "$ref": "#/components/schemas/WalletBalanceDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "wallets"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "contact": {},
+    "description": "The single versioned API for all FluentBD clients (CLAUDE.md §9).",
+    "title": "FluentBD API",
+    "version": "1"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/accents": {
+      "get": {
+        "operationId": "CatalogueController_accents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/AccentDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List accents.",
+        "tags": [
+          "catalogue"
+        ]
+      }
+    },
+    "/admin/audit-logs": {
+      "get": {
+        "operationId": "AdminAuditLogsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "actor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "targetType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "targetId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/AuditLogViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List audit-log entries for staff, cursor-paginated.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/finance/ledger-accounts": {
+      "get": {
+        "operationId": "AdminFinanceController_ledgerAccounts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/LedgerAccountsDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Per-account ledger balances + integrity check.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/finance/reconciliation": {
+      "get": {
+        "operationId": "AdminFinanceController_reconciliation",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReconciliationDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ledger-vs-settlement reconciliation for a day.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/kyc": {
+      "get": {
+        "operationId": "AdminKycController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List pending KYC records for staff review.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/kyc/{id}": {
+      "get": {
+        "operationId": "AdminKycController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single KYC record for staff review.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/kyc/{id}/decision": {
+      "post": {
+        "operationId": "AdminKycController_decide",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideKycDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record a staff decision on a KYC record.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/metrics": {
+      "get": {
+        "operationId": "AdminMetricsController_metrics",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MetricsDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Back-office KPI summary over a date window.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/moderation/reports": {
+      "get": {
+        "operationId": "AdminModerationController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/ReportViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List reports in the moderation queue for staff.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/moderation/reports/{id}/resolve": {
+      "post": {
+        "operationId": "AdminModerationController_resolve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveReportDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReportViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Resolve a moderation report.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/payout-runs": {
+      "get": {
+        "operationId": "AdminPayoutsController_listRuns",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/PayoutRunSummaryDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List payout runs (cursor-paginated) for staff.",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminPayoutsController_createRun",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePayoutRunDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PayoutRunDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Run a tutor payout and return the run + payouts.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/payout-runs/{id}": {
+      "get": {
+        "operationId": "AdminPayoutsController_getRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PayoutRunDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a payout run and its payouts.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/payouts/{id}/retry": {
+      "post": {
+        "operationId": "AdminPayoutsController_retry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PayoutDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Retry a failed payout disbursement.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/tutor-verifications": {
+      "get": {
+        "operationId": "AdminTutorVerificationsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "decision",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/VerificationViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List tutor verifications by decision status.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/tutor-verifications/{id}/decision": {
+      "post": {
+        "operationId": "AdminTutorVerificationsController_decide",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideVerificationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DecisionViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record a staff decision on a tutor verification.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "operationId": "AdminUsersController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/AdminUserViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Search users for staff, cursor-paginated.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/users/{id}": {
+      "get": {
+        "operationId": "AdminUsersController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AdminUserViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single user by id (staff).",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/users/{id}/reinstate": {
+      "post": {
+        "operationId": "AdminUsersController_reinstate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReinstateUserDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AdminUserViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reinstate a suspended user account.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/users/{id}/suspend": {
+      "post": {
+        "operationId": "AdminUsersController_suspend",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuspendUserDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AdminUserViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Suspend a user account.",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/LogoutResultDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke the current user’s refresh tokens.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/auth/otp/request": {
+      "post": {
+        "operationId": "AuthController_requestOtp",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestOtpDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OtpRequestResultDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Request a phone OTP challenge.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/auth/otp/verify": {
+      "post": {
+        "operationId": "AuthController_verifyOtp",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AuthSessionDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Verify an OTP and issue access + refresh tokens.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TokenPairDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Rotate a refresh token for a new access + refresh pair.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/bookings": {
+      "get": {
+        "operationId": "BookingsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/BookingViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the learner's bookings.",
+        "tags": [
+          "matching"
+        ]
+      },
+      "post": {
+        "operationId": "BookingsController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBookingDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BookingViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a booking with a tutor.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/bookings/{id}": {
+      "delete": {
+        "operationId": "BookingsController_cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BookingViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel a booking.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/favourites": {
+      "get": {
+        "operationId": "FavouritesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/TutorCardViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the learner's favourite tutors.",
+        "tags": [
+          "matching"
+        ]
+      },
+      "post": {
+        "operationId": "FavouritesController_add",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddFavouriteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a tutor to the learner favourites.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/favourites/{tutorId}": {
+      "delete": {
+        "operationId": "FavouritesController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tutorId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a tutor from the learner favourites.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "MeController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AuthUserDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the authenticated user’s profile.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/me/entitlements": {
+      "get": {
+        "operationId": "MeEntitlementsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/EntitlementDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the learner's entitlements (packs/passes/seats).",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/me/kyc": {
+      "get": {
+        "operationId": "KycController_own",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OwnKycViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the current user's own KYC status.",
+        "tags": [
+          "identity"
+        ]
+      },
+      "post": {
+        "operationId": "KycController_submit",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitKycDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OwnKycViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit a KYC document for the current user.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/me/notifications": {
+      "get": {
+        "operationId": "NotificationsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "unread",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/NotificationViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the current user's notifications.",
+        "tags": [
+          "engagement"
+        ]
+      }
+    },
+    "/me/notifications/{id}": {
+      "patch": {
+        "operationId": "NotificationsController_markRead",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkNotificationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/NotificationViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a notification as read or unread.",
+        "tags": [
+          "engagement"
+        ]
+      }
+    },
+    "/me/progress": {
+      "get": {
+        "operationId": "ProgressController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ProgressViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the current learner's progress.",
+        "tags": [
+          "engagement"
+        ]
+      }
+    },
+    "/me/receipts": {
+      "get": {
+        "operationId": "ReceiptsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/ReceiptDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the learner's receipts (cursor-paginated).",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/me/referral": {
+      "get": {
+        "operationId": "ReferralController_myReferral",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the current user's referral code and status.",
+        "tags": [
+          "engagement"
+        ]
+      }
+    },
+    "/orgs": {
+      "post": {
+        "operationId": "OrgsController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrgDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrgWithMembershipDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create an organization; the creator becomes its admin.",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/orgs/{id}": {
+      "get": {
+        "operationId": "OrgsController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrgDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get an organization (members only).",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/orgs/{id}/invoices": {
+      "get": {
+        "operationId": "OrgsController_listInvoices",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/InvoiceDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List an organization’s invoices (admin only, cursor-paginated).",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/orgs/{id}/invoices/{invoiceId}": {
+      "get": {
+        "operationId": "OrgsController_getInvoice",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invoiceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/InvoiceDetailDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single organization invoice with line items (admin only).",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/orgs/{id}/members": {
+      "get": {
+        "operationId": "OrgsController_listMembers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/MemberDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List an organization’s members (cursor-paginated).",
+        "tags": [
+          "b2b"
+        ]
+      },
+      "post": {
+        "operationId": "OrgsController_addMember",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddMemberDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MemberDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a member to an organization (admin only).",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/orgs/{id}/members/{userId}": {
+      "delete": {
+        "operationId": "OrgsController_removeMember",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MemberDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a member from an organization (admin only).",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/orgs/{id}/subscriptions": {
+      "post": {
+        "operationId": "OrgsController_createSubscription",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSubscriptionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CreateSubscriptionResultDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buy seat capacity; issues an invoice + gateway redirect (admin only).",
+        "tags": [
+          "b2b"
+        ]
+      }
+    },
+    "/payments/topup": {
+      "post": {
+        "operationId": "PaymentsController_initiateTopup",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopupDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PaymentInitiationDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Top up the wallet; returns the gateway redirect.",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/products": {
+      "get": {
+        "operationId": "CatalogueController_productList",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "track",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/ProductDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List active products (top-ups, packs, passes).",
+        "tags": [
+          "catalogue"
+        ]
+      }
+    },
+    "/purchases": {
+      "post": {
+        "operationId": "PurchasesController_initiatePurchase",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PaymentInitiationDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buy a prepaid pack/pass; returns the gateway redirect.",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/receipts/{id}": {
+      "get": {
+        "operationId": "ReceiptsController_one",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReceiptDetailDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single receipt with its line items.",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/referrals/redeem": {
+      "post": {
+        "operationId": "ReferralController_redeem",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemReferralDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Redeem another user's referral code.",
+        "tags": [
+          "engagement"
+        ]
+      }
+    },
+    "/reports": {
+      "post": {
+        "operationId": "ReportsController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "File a report against a user, session, or review.",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/sessions": {
+      "get": {
+        "operationId": "SessionsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/SessionViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the current user's sessions.",
+        "tags": [
+          "sessions"
+        ]
+      },
+      "post": {
+        "operationId": "SessionsController_start",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/StartedSessionDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start a live session and get a join token.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{id}": {
+      "get": {
+        "operationId": "SessionsController_getOne",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SessionViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single session by id.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{id}/end": {
+      "post": {
+        "operationId": "SessionsController_end",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EndSessionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EndResultDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "End a session and charge for it.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{id}/join": {
+      "post": {
+        "operationId": "SessionsController_join",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/JoinTokenViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Join an existing session.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{id}/recording": {
+      "get": {
+        "operationId": "SessionsController_recording",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/RecordingViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a signed recording URL for a session.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{id}/refund": {
+      "post": {
+        "operationId": "SessionsController_refund",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EndResultDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Refund a session charge.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{id}/review": {
+      "post": {
+        "operationId": "SessionsController_review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitReviewDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ReviewViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit a review for a session.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/tracks": {
+      "get": {
+        "operationId": "CatalogueController_tracks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/TrackDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List tracks (data-driven catalogue).",
+        "tags": [
+          "catalogue"
+        ]
+      }
+    },
+    "/tutor/applications": {
+      "post": {
+        "operationId": "TutorController_apply",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTutorApplicationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TutorProfileViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Apply as a tutor (grants the tutor role).",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/tutor/me": {
+      "get": {
+        "operationId": "TutorController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TutorProfileViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the current tutor's own profile and status.",
+        "tags": [
+          "identity"
+        ]
+      },
+      "patch": {
+        "operationId": "TutorController_update",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTutorProfileDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TutorProfileViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update the current tutor's profile.",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/tutor/me/availability": {
+      "get": {
+        "operationId": "TutorAvailabilityController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AvailabilityViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the current tutor's availability.",
+        "tags": [
+          "matching"
+        ]
+      },
+      "put": {
+        "operationId": "TutorAvailabilityController_set",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAvailabilityDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AvailabilityViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set the current tutor's availability.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/tutor/me/earnings": {
+      "get": {
+        "operationId": "TutorPayoutsController_listEarnings",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/EarningViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the current tutor's earnings (cursor-paginated).",
+        "tags": [
+          "payouts"
+        ]
+      }
+    },
+    "/tutor/me/earnings/summary": {
+      "get": {
+        "operationId": "TutorPayoutsController_earningsSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EarningsSummaryDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Net earnings totals by status for the current tutor.",
+        "tags": [
+          "payouts"
+        ]
+      }
+    },
+    "/tutor/me/payouts": {
+      "get": {
+        "operationId": "TutorPayoutsController_listPayouts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/TutorPayoutViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the current tutor's payouts (cursor-paginated).",
+        "tags": [
+          "payouts"
+        ]
+      }
+    },
+    "/tutor/me/presence": {
+      "put": {
+        "operationId": "TutorPresenceController_set",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPresenceDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PresenceViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update the current tutor's online presence.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/tutor/me/verifications": {
+      "post": {
+        "operationId": "TutorController_submitVerification",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitVerificationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TutorVerificationViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit a tutor verification (certificate or assessment).",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/tutors": {
+      "get": {
+        "operationId": "TutorsController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "online",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/TutorCardViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Discover verified tutors with filters and pagination.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/tutors/{id}": {
+      "get": {
+        "operationId": "TutorsController_one",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/TutorCardViewDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single tutor by id.",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/tutors/{id}/reviews": {
+      "get": {
+        "operationId": "ReviewsController_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/ReviewViewDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List a tutor's received reviews.",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/wallet": {
+      "get": {
+        "operationId": "WalletController_balance",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/WalletBalancesDto"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the authenticated user’s wallet balances.",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/wallet/ledger": {
+      "get": {
+        "operationId": "WalletController_ledger",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/LedgerEntryDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the wallet ledger entries (cursor-paginated).",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/webhooks/payments/{provider}": {
+      "post": {
+        "operationId": "WebhooksController_receive",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaDto"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Receive a signed payment webhook from a provider.",
+        "tags": [
+          "payments"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "tags": []
+}

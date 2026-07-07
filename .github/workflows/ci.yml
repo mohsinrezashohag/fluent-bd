@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: E2E tests
+        run: pnpm --filter api test:e2e
+
+      # The OpenAPI spec is the API↔client contract (CLAUDE.md §9). Fail if the committed spec drifts
+      # from the code, or if the committed generated client drifts from the committed spec.
+      - name: OpenAPI spec is in sync with the code
+        run: pnpm openapi:check
+
+      - name: Generated client is in sync with the spec
+        run: |
+          pnpm --filter @fluentbd/shared run openapi:client
+          git diff --exit-code -- packages/shared/src/generated

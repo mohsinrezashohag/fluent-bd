@@ -1,0 +1,28 @@
+{
+  "name": "@fluentbd/admin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FluentBD back-office (Next.js App Router) — staff-gated admin shell (CLAUDE.md §4/§9).",
+  "scripts": {
+    "dev": "pnpm --filter @fluentbd/shared run build && next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "//": "Dependencies are intentionally not declared yet — install them once (see README): pnpm --filter @fluentbd/admin add next@16 react@19 react-dom@19 @fluentbd/shared@workspace:* && pnpm --filter @fluentbd/admin add -D typescript @types/node @types/react @types/react-dom vitest",
+  "dependencies": {
+    "@fluentbd/shared": "workspace:*",
+    "next": "^16.2.9",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.21",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.9"
+  }
+}

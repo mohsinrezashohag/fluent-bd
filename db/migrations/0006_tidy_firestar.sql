@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "referrals_referrer_uq" ON "referrals" USING btree ("referrer_user_id");
