@@ -1,0 +1,6 @@
+# Generated contract artifacts must be byte-identical on Windows and the Linux CI runner —
+# `openapi:check` and the generated-client-sync check do exact string comparisons. Force LF so a
+# Windows checkout is never CRLF-converted (git core.autocrlf=true) and drifts from the LF the
+# generator writes.
+openapi/openapi.json             text eol=lf
+packages/shared/src/generated/** text eol=lf
