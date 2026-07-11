@@ -22,8 +22,9 @@ node_modules/
 .env.*
 !.env.example
 
-# --- Local dev object storage (LocalFileStorage — KYC docs + tutor uploads = PII) ---
-storage/
+# --- Local dev object storage (LocalFileStorage runtime dir — KYC docs + tutor uploads = PII) ---
+# Anchored to the exact runtime dir so it does NOT match source code like apps/api/src/providers/storage/.
+/apps/api/storage/
 
 # --- Build output -------------------------------------------------------------
 dist/

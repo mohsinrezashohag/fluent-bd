@@ -1,3 +1,0 @@
-module.exports=[16430,a=>{"use strict";var b=a.i(5767),c=a.i(34577),d=a.i(65420),e=a.i(49983),f=a.i(53797);a.s(["default",0,function(){let{status:a,user:g}=(0,e.useAuth)(),h=(0,c.useRouter)();return(0,d.useEffect)(()=>{"authenticated"===a&&h.replace((0,f.isTutor)(g?.roles)?"/tutor/dashboard":"/tutor/apply")},[a,g,h]),(0,b.jsx)("div",{className:"center",children:(0,b.jsx)("p",{className:"muted",children:"Loading…"})})}])}];
-
-//# sourceMappingURL=apps_web_src_app_%28tutor%29_tutor_page_tsx_1mycmnc._.js.map
