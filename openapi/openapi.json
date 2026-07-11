@@ -14,8 +14,8 @@
           }
         },
         "required": [
-          "id",
           "code",
+          "id",
           "label"
         ],
         "type": "object"
@@ -89,14 +89,14 @@
           }
         },
         "required": [
-          "id",
-          "phone",
-          "email",
+          "createdAt",
           "displayName",
-          "status",
-          "roles",
+          "email",
+          "id",
           "marketId",
-          "createdAt"
+          "phone",
+          "roles",
+          "status"
         ],
         "type": "object"
       },
@@ -169,15 +169,15 @@
           }
         },
         "required": [
-          "id",
-          "actorUserId",
           "action",
-          "targetType",
-          "targetId",
-          "before",
+          "actorUserId",
           "after",
+          "before",
+          "createdAt",
+          "id",
           "ip",
-          "createdAt"
+          "targetId",
+          "targetType"
         ],
         "type": "object"
       },
@@ -225,19 +225,19 @@
           "status": {
             "enum": [
               "active",
-              "suspended",
-              "deleted"
+              "deleted",
+              "suspended"
             ],
             "type": "string"
           }
         },
         "required": [
-          "id",
-          "phone",
           "displayName",
+          "id",
           "locale",
-          "status",
-          "roles"
+          "phone",
+          "roles",
+          "status"
         ],
         "type": "object"
       },
@@ -251,8 +251,8 @@
           }
         },
         "required": [
-          "startsAt",
-          "endsAt"
+          "endsAt",
+          "startsAt"
         ],
         "type": "object"
       },
@@ -269,9 +269,9 @@
           }
         },
         "required": [
+          "endsAt",
           "id",
-          "startsAt",
-          "endsAt"
+          "startsAt"
         ],
         "type": "object"
       },
@@ -315,12 +315,12 @@
           }
         },
         "required": [
+          "durationMin",
           "id",
-          "tutorUserId",
           "learnerUserId",
           "scheduledStart",
-          "durationMin",
-          "status"
+          "status",
+          "tutorUserId"
         ],
         "type": "object"
       },
@@ -339,9 +339,9 @@
           }
         },
         "required": [
-          "txnGroupId",
+          "alreadyCharged",
           "fundedByEntitlement",
-          "alreadyCharged"
+          "txnGroupId"
         ],
         "type": "object"
       },
@@ -362,9 +362,9 @@
           }
         },
         "required": [
-          "tutorId",
+          "durationMin",
           "scheduledStart",
-          "durationMin"
+          "tutorId"
         ],
         "type": "object"
       },
@@ -415,17 +415,17 @@
           "targetType": {
             "description": "Polymorphic target kind — one of the known flaggable types (TD §0.5/§2.6).",
             "enum": [
+              "review",
               "session",
-              "user",
-              "review"
+              "user"
             ],
             "type": "string"
           }
         },
         "required": [
-          "targetType",
+          "reason",
           "targetId",
-          "reason"
+          "targetType"
         ],
         "type": "object"
       },
@@ -433,8 +433,8 @@
         "properties": {
           "mode": {
             "enum": [
-              "video",
-              "audio"
+              "audio",
+              "video"
             ],
             "type": "string"
           },
@@ -448,8 +448,8 @@
           }
         },
         "required": [
-          "tutorId",
-          "mode"
+          "mode",
+          "tutorId"
         ],
         "type": "object"
       },
@@ -458,9 +458,9 @@
           "period": {
             "description": "Billing period — determines the seat validity window.",
             "enum": [
+              "annual",
               "monthly",
-              "quarterly",
-              "annual"
+              "quarterly"
             ],
             "type": "string"
           },
@@ -478,9 +478,9 @@
           }
         },
         "required": [
-          "seats",
+          "period",
           "plan",
-          "period"
+          "seats"
         ],
         "type": "object"
       },
@@ -500,10 +500,10 @@
           }
         },
         "required": [
-          "subscription",
           "invoice",
+          "paymentTransactionId",
           "redirectUrl",
-          "paymentTransactionId"
+          "subscription"
         ],
         "type": "object"
       },
@@ -583,8 +583,8 @@
           }
         },
         "required": [
-          "verification",
-          "tutor"
+          "tutor",
+          "verification"
         ],
         "type": "object"
       },
@@ -630,17 +630,17 @@
           }
         },
         "required": [
-          "id",
-          "sessionId",
-          "minutes",
-          "rateMinor",
-          "grossMinor",
-          "feeMinor",
-          "netMinor",
+          "createdAt",
           "currency",
-          "status",
+          "feeMinor",
+          "grossMinor",
+          "id",
+          "minutes",
+          "netMinor",
           "payoutId",
-          "createdAt"
+          "rateMinor",
+          "sessionId",
+          "status"
         ],
         "type": "object"
       },
@@ -665,9 +665,9 @@
         },
         "required": [
           "accruedNetMinor",
-          "paidNetMinor",
+          "currency",
           "heldNetMinor",
-          "currency"
+          "paidNetMinor"
         ],
         "type": "object"
       },
@@ -741,13 +741,13 @@
           }
         },
         "required": [
+          "createdAt",
+          "expiresAt",
           "id",
           "kind",
           "remainingUnits",
-          "expiresAt",
-          "status",
           "sourcePurchaseId",
-          "createdAt"
+          "status"
         ],
         "type": "object"
       },
@@ -814,19 +814,19 @@
           }
         },
         "required": [
-          "id",
-          "number",
-          "payerType",
-          "payerId",
+          "createdAt",
           "currency",
+          "id",
+          "issuedAt",
+          "lineItems",
+          "number",
+          "paidAt",
+          "payerId",
+          "payerType",
+          "status",
           "subtotalMinor",
           "taxMinor",
-          "totalMinor",
-          "status",
-          "issuedAt",
-          "paidAt",
-          "createdAt",
-          "lineItems"
+          "totalMinor"
         ],
         "type": "object"
       },
@@ -872,18 +872,18 @@
           }
         },
         "required": [
-          "id",
-          "number",
-          "payerType",
-          "payerId",
+          "createdAt",
           "currency",
+          "id",
+          "issuedAt",
+          "number",
+          "paidAt",
+          "payerId",
+          "payerType",
+          "status",
           "subtotalMinor",
           "taxMinor",
-          "totalMinor",
-          "status",
-          "issuedAt",
-          "paidAt",
-          "createdAt"
+          "totalMinor"
         ],
         "type": "object"
       },
@@ -903,10 +903,10 @@
           }
         },
         "required": [
+          "amountMinor",
           "description",
           "quantity",
-          "unitPriceMinor",
-          "amountMinor"
+          "unitPriceMinor"
         ],
         "type": "object"
       },
@@ -926,10 +926,10 @@
           }
         },
         "required": [
-          "id",
           "currency",
-          "totalMinor",
-          "status"
+          "id",
+          "status",
+          "totalMinor"
         ],
         "type": "object"
       },
@@ -950,10 +950,10 @@
           }
         },
         "required": [
-          "token",
-          "url",
           "expiresAt",
-          "roomId"
+          "roomId",
+          "token",
+          "url"
         ],
         "type": "object"
       },
@@ -977,11 +977,11 @@
           }
         },
         "required": [
-          "code",
-          "kind",
-          "currency",
           "balanceMinor",
-          "entryCount"
+          "code",
+          "currency",
+          "entryCount",
+          "kind"
         ],
         "type": "object"
       },
@@ -1019,8 +1019,8 @@
           },
           "direction": {
             "enum": [
-              "debit",
-              "credit"
+              "credit",
+              "debit"
             ],
             "type": "string"
           },
@@ -1043,15 +1043,15 @@
           }
         },
         "required": [
-          "id",
-          "txnGroupId",
-          "direction",
           "amountMinor",
+          "createdAt",
           "currency",
+          "direction",
           "entryType",
-          "refType",
+          "id",
           "refId",
-          "createdAt"
+          "refType",
+          "txnGroupId"
         ],
         "type": "object"
       },
@@ -1068,9 +1068,9 @@
           }
         },
         "required": [
+          "balanced",
           "currency",
-          "sumMinor",
-          "balanced"
+          "sumMinor"
         ],
         "type": "object"
       },
@@ -1128,11 +1128,11 @@
           }
         },
         "required": [
+          "createdAt",
           "id",
           "orgId",
-          "userId",
           "role",
-          "createdAt"
+          "userId"
         ],
         "type": "object"
       },
@@ -1175,14 +1175,14 @@
           }
         },
         "required": [
-          "period",
+          "arpuMinor",
+          "costPerLessonMinor",
+          "costPerLessonPlaceholder",
           "learners",
           "lessons",
+          "period",
           "revenue",
-          "arpuMinor",
-          "tutors",
-          "costPerLessonMinor",
-          "costPerLessonPlaceholder"
+          "tutors"
         ],
         "type": "object"
       },
@@ -1234,9 +1234,9 @@
           }
         },
         "required": [
-          "verified",
           "active",
-          "utilisation"
+          "utilisation",
+          "verified"
         ],
         "type": "object"
       },
@@ -1266,13 +1266,13 @@
           }
         },
         "required": [
-          "payload",
-          "id",
           "channel",
-          "template",
-          "status",
+          "createdAt",
+          "id",
+          "payload",
           "read",
-          "createdAt"
+          "status",
+          "template"
         ],
         "type": "object"
       },
@@ -1296,11 +1296,11 @@
           }
         },
         "required": [
+          "createdAt",
           "id",
-          "name",
           "marketId",
-          "status",
-          "createdAt"
+          "name",
+          "status"
         ],
         "type": "object"
       },
@@ -1314,8 +1314,8 @@
           }
         },
         "required": [
-          "org",
-          "membership"
+          "membership",
+          "org"
         ],
         "type": "object"
       },
@@ -1332,8 +1332,8 @@
           }
         },
         "required": [
-          "phone",
           "expiresAt",
+          "phone",
           "resendAvailableAt"
         ],
         "type": "object"
@@ -1356,8 +1356,8 @@
           }
         },
         "required": [
-          "id",
           "docType",
+          "id",
           "status",
           "submittedAt"
         ],
@@ -1376,8 +1376,8 @@
           }
         },
         "required": [
-          "next_cursor",
-          "limit"
+          "limit",
+          "next_cursor"
         ],
         "type": "object"
       },
@@ -1392,8 +1392,8 @@
           }
         },
         "required": [
-          "redirectUrl",
-          "paymentTransactionId"
+          "paymentTransactionId",
+          "redirectUrl"
         ],
         "type": "object"
       },
@@ -1433,16 +1433,16 @@
           }
         },
         "required": [
-          "id",
-          "runId",
-          "tutorUserId",
           "amountMinor",
           "currency",
-          "status",
-          "method",
           "disbursementProvider",
+          "id",
+          "method",
+          "processedAt",
           "providerRef",
-          "processedAt"
+          "runId",
+          "status",
+          "tutorUserId"
         ],
         "type": "object"
       },
@@ -1469,10 +1469,10 @@
         },
         "required": [
           "id",
-          "status",
+          "payouts",
           "scheduledFor",
-          "totals",
-          "payouts"
+          "status",
+          "totals"
         ],
         "type": "object"
       },
@@ -1507,15 +1507,15 @@
           }
         },
         "required": [
+          "createdAt",
+          "failedCount",
           "id",
-          "status",
-          "scheduledFor",
-          "totals",
           "payoutCount",
           "pendingCount",
+          "scheduledFor",
           "sentCount",
-          "failedCount",
-          "createdAt"
+          "status",
+          "totals"
         ],
         "type": "object"
       },
@@ -1572,17 +1572,17 @@
           }
         },
         "required": [
-          "id",
-          "type",
-          "trackId",
-          "marketId",
-          "languageId",
-          "minutes",
-          "priceMinor",
           "currency",
+          "id",
+          "isActive",
+          "languageId",
+          "marketId",
+          "minutes",
           "period",
+          "priceMinor",
           "taxRateBp",
-          "isActive"
+          "trackId",
+          "type"
         ],
         "type": "object"
       },
@@ -1633,8 +1633,8 @@
           }
         },
         "required": [
-          "totals",
           "streak",
+          "totals",
           "tracks"
         ],
         "type": "object"
@@ -1698,18 +1698,18 @@
           }
         },
         "required": [
-          "id",
-          "number",
+          "createdAt",
           "currency",
-          "subtotalMinor",
-          "taxMinor",
-          "totalMinor",
-          "status",
+          "id",
           "issuedAt",
+          "lineItems",
+          "number",
           "paidAt",
           "pdfRef",
-          "createdAt",
-          "lineItems"
+          "status",
+          "subtotalMinor",
+          "taxMinor",
+          "totalMinor"
         ],
         "type": "object"
       },
@@ -1753,17 +1753,17 @@
           }
         },
         "required": [
-          "id",
-          "number",
+          "createdAt",
           "currency",
-          "subtotalMinor",
-          "taxMinor",
-          "totalMinor",
-          "status",
+          "id",
           "issuedAt",
+          "number",
           "paidAt",
           "pdfRef",
-          "createdAt"
+          "status",
+          "subtotalMinor",
+          "taxMinor",
+          "totalMinor"
         ],
         "type": "object"
       },
@@ -1786,11 +1786,11 @@
           }
         },
         "required": [
-          "id",
+          "amountMinor",
           "description",
+          "id",
           "quantity",
-          "unitPriceMinor",
-          "amountMinor"
+          "unitPriceMinor"
         ],
         "type": "object"
       },
@@ -1814,9 +1814,9 @@
         },
         "required": [
           "currency",
+          "discrepancyMinor",
           "gateway",
           "ledger",
-          "discrepancyMinor",
           "reconciled"
         ],
         "type": "object"
@@ -1841,9 +1841,9 @@
           }
         },
         "required": [
-          "kind",
           "amountMinor",
-          "currency"
+          "currency",
+          "kind"
         ],
         "type": "object"
       },
@@ -1866,8 +1866,8 @@
           }
         },
         "required": [
-          "date",
           "currencies",
+          "date",
           "discrepancies"
         ],
         "type": "object"
@@ -1919,8 +1919,8 @@
           }
         },
         "required": [
-          "txnGroupId",
-          "alreadyRefunded"
+          "alreadyRefunded",
+          "txnGroupId"
         ],
         "type": "object"
       },
@@ -1969,15 +1969,15 @@
           }
         },
         "required": [
-          "id",
-          "reporterUserId",
-          "targetType",
-          "targetId",
-          "reason",
-          "status",
-          "handledBy",
+          "createdAt",
           "handledAt",
-          "createdAt"
+          "handledBy",
+          "id",
+          "reason",
+          "reporterUserId",
+          "status",
+          "targetId",
+          "targetType"
         ],
         "type": "object"
       },
@@ -2049,13 +2049,13 @@
           }
         },
         "required": [
+          "createdAt",
           "id",
-          "sessionId",
-          "raterUserId",
           "rateeUserId",
+          "raterUserId",
           "score",
-          "text",
-          "createdAt"
+          "sessionId",
+          "text"
         ],
         "type": "object"
       },
@@ -2102,17 +2102,17 @@
           }
         },
         "required": [
-          "id",
-          "type",
-          "status",
-          "mode",
-          "learnerUserId",
-          "tutorUserId",
-          "trackId",
-          "startedAt",
-          "endedAt",
           "durationSec",
-          "recordingUrl"
+          "endedAt",
+          "id",
+          "learnerUserId",
+          "mode",
+          "recordingUrl",
+          "startedAt",
+          "status",
+          "trackId",
+          "tutorUserId",
+          "type"
         ],
         "type": "object"
       },
@@ -2156,8 +2156,8 @@
           },
           "outcome": {
             "enum": [
-              "paid",
-              "failed"
+              "failed",
+              "paid"
             ],
             "type": "string"
           },
@@ -2168,9 +2168,9 @@
           }
         },
         "required": [
-          "reference",
           "amountMinor",
-          "currency"
+          "currency",
+          "reference"
         ],
         "type": "object"
       },
@@ -2184,8 +2184,8 @@
           }
         },
         "required": [
-          "session",
-          "join"
+          "join",
+          "session"
         ],
         "type": "object"
       },
@@ -2194,9 +2194,9 @@
           "docType": {
             "description": "Government identity document type.",
             "enum": [
+              "driving_license",
               "nid",
-              "passport",
-              "driving_license"
+              "passport"
             ],
             "type": "string"
           }
@@ -2229,8 +2229,8 @@
           "kind": {
             "description": "`certificate` (a qualification document) or `assessment` (a recorded speaking assessment).",
             "enum": [
-              "certificate",
-              "assessment"
+              "assessment",
+              "certificate"
             ],
             "type": "string"
           }
@@ -2272,13 +2272,13 @@
         },
         "required": [
           "id",
+          "invoiceId",
           "orgId",
-          "seats",
-          "plan",
-          "periodStart",
           "periodEnd",
-          "status",
-          "invoiceId"
+          "periodStart",
+          "plan",
+          "seats",
+          "status"
         ],
         "type": "object"
       },
@@ -2347,11 +2347,11 @@
           }
         },
         "required": [
-          "id",
           "code",
-          "name",
-          "languageId",
           "description",
+          "id",
+          "languageId",
+          "name",
           "status"
         ],
         "type": "object"
@@ -2369,9 +2369,9 @@
           }
         },
         "required": [
-          "trackId",
           "lessons",
-          "minutes"
+          "minutes",
+          "trackId"
         ],
         "type": "object"
       },
@@ -2424,18 +2424,18 @@
           }
         },
         "required": [
-          "userId",
-          "headline",
-          "bio",
           "accentId",
-          "verifiedBand",
+          "bio",
+          "headline",
+          "introVideoUrl",
           "kidsApproved",
+          "lastSeenAt",
+          "online",
           "ratingAvg",
           "ratingCount",
-          "introVideoUrl",
           "trackIds",
-          "online",
-          "lastSeenAt"
+          "userId",
+          "verifiedBand"
         ],
         "type": "object"
       },
@@ -2458,10 +2458,10 @@
           }
         },
         "required": [
-          "userId",
+          "kidsApproved",
           "status",
-          "verifiedBand",
-          "kidsApproved"
+          "userId",
+          "verifiedBand"
         ],
         "type": "object"
       },
@@ -2499,15 +2499,15 @@
           }
         },
         "required": [
-          "id",
           "amountMinor",
+          "createdAt",
           "currency",
-          "status",
-          "method",
           "disbursementProvider",
-          "providerRef",
+          "id",
+          "method",
           "processedAt",
-          "createdAt"
+          "providerRef",
+          "status"
         ],
         "type": "object"
       },
@@ -2557,17 +2557,17 @@
           }
         },
         "required": [
-          "userId",
-          "status",
-          "headline",
-          "bio",
           "accentId",
+          "bio",
+          "headline",
           "introVideoUrl",
           "kidsApproved",
-          "verifiedBand",
           "ratingAvg",
           "ratingCount",
-          "trackIds"
+          "status",
+          "trackIds",
+          "userId",
+          "verifiedBand"
         ],
         "type": "object"
       },
@@ -2601,13 +2601,13 @@
           }
         },
         "required": [
-          "id",
-          "tutorUserId",
-          "kind",
-          "evidenceUrl",
-          "decision",
           "decidedAt",
-          "notes"
+          "decision",
+          "evidenceUrl",
+          "id",
+          "kind",
+          "notes",
+          "tutorUserId"
         ],
         "type": "object"
       },
@@ -2671,14 +2671,14 @@
           }
         },
         "required": [
-          "id",
-          "tutorUserId",
-          "kind",
-          "evidenceUrl",
-          "decision",
           "decidedAt",
+          "decision",
+          "evidenceUrl",
+          "id",
+          "kind",
+          "notes",
           "reviewerUserId",
-          "notes"
+          "tutorUserId"
         ],
         "type": "object"
       },
@@ -2693,8 +2693,8 @@
           }
         },
         "required": [
-          "phone",
-          "code"
+          "code",
+          "phone"
         ],
         "type": "object"
       },
@@ -2711,9 +2711,9 @@
           }
         },
         "required": [
-          "id",
+          "balanceMinor",
           "currency",
-          "balanceMinor"
+          "id"
         ],
         "type": "object"
       },
@@ -2795,6 +2795,14 @@
         "parameters": [
           {
             "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "actor",
             "required": false,
             "schema": {
@@ -2803,23 +2811,7 @@
           },
           {
             "in": "query",
-            "name": "targetType",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "targetId",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "action",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -2835,7 +2827,15 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "targetId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "targetType",
             "required": false,
             "schema": {
               "type": "string"
@@ -3170,7 +3170,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "status",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -3186,7 +3186,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "status",
             "required": false,
             "schema": {
               "type": "string"
@@ -3293,7 +3293,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -3301,7 +3301,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -3598,15 +3598,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "status",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -3622,7 +3614,15 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
             "required": false,
             "schema": {
               "type": "string"
@@ -4000,7 +4000,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "status",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -4016,7 +4016,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "status",
             "required": false,
             "schema": {
               "type": "string"
@@ -4429,7 +4429,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "unread",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -4445,7 +4445,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "unread",
             "required": false,
             "schema": {
               "type": "string"
@@ -4590,7 +4590,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -4598,7 +4598,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -4790,7 +4790,7 @@
           },
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -4798,7 +4798,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -4911,7 +4911,7 @@
           },
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -4919,7 +4919,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -5453,7 +5453,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -5461,7 +5461,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -6116,7 +6116,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "status",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -6132,7 +6132,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "status",
             "required": false,
             "schema": {
               "type": "string"
@@ -6220,7 +6220,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -6228,7 +6228,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -6374,7 +6374,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -6382,7 +6382,13 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "filter",
+            "required": false,
+            "schema": {}
+          },
+          {
+            "in": "query",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -6395,12 +6401,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "in": "query",
-            "name": "filter",
-            "required": false,
-            "schema": {}
           }
         ],
         "responses": {
@@ -6501,7 +6501,7 @@
           },
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -6509,7 +6509,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"
@@ -6597,7 +6597,7 @@
         "parameters": [
           {
             "in": "query",
-            "name": "limit",
+            "name": "cursor",
             "required": false,
             "schema": {
               "type": "string"
@@ -6605,7 +6605,7 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "limit",
             "required": false,
             "schema": {
               "type": "string"

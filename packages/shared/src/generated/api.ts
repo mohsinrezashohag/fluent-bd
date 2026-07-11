@@ -1279,7 +1279,7 @@ export interface components {
             phone: string;
             roles: string[];
             /** @enum {string} */
-            status: "active" | "suspended" | "deleted";
+            status: "active" | "deleted" | "suspended";
         };
         AvailabilitySlotDto: {
             endsAt: string;
@@ -1344,11 +1344,11 @@ export interface components {
              * @description Polymorphic target kind — one of the known flaggable types (TD §0.5/§2.6).
              * @enum {string}
              */
-            targetType: "session" | "user" | "review";
+            targetType: "review" | "session" | "user";
         };
         CreateSessionDto: {
             /** @enum {string} */
-            mode: "video" | "audio";
+            mode: "audio" | "video";
             /** Format: uuid */
             trackId?: string;
             /** Format: uuid */
@@ -1359,7 +1359,7 @@ export interface components {
              * @description Billing period — determines the seat validity window.
              * @enum {string}
              */
-            period: "monthly" | "quarterly" | "annual";
+            period: "annual" | "monthly" | "quarterly";
             /** @description Plan label (free-form in the pilot; priced by seat count). */
             plan: string;
             /** @description Number of seats (capacity) to buy. */
@@ -1511,7 +1511,7 @@ export interface components {
             createdAt: string;
             currency: string;
             /** @enum {string} */
-            direction: "debit" | "credit";
+            direction: "credit" | "debit";
             entryType: string;
             id: string;
             refId: string | null;
@@ -1816,7 +1816,7 @@ export interface components {
             amountMinor: number;
             currency: string;
             /** @enum {string} */
-            outcome?: "paid" | "failed";
+            outcome?: "failed" | "paid";
             reference: string;
         };
         StartedSessionDto: {
@@ -1828,7 +1828,7 @@ export interface components {
              * @description Government identity document type.
              * @enum {string}
              */
-            docType: "nid" | "passport" | "driving_license";
+            docType: "driving_license" | "nid" | "passport";
         };
         SubmitReviewDto: {
             /** @description 1–5 stars (the DB also CHECK-constrains the range). */
@@ -1840,7 +1840,7 @@ export interface components {
              * @description `certificate` (a qualification document) or `assessment` (a recorded speaking assessment).
              * @enum {string}
              */
-            kind: "certificate" | "assessment";
+            kind: "assessment" | "certificate";
         };
         SubscriptionDto: {
             id: string;
@@ -2005,12 +2005,12 @@ export interface operations {
     AdminAuditLogsController_list: {
         parameters: {
             query?: {
-                actor?: string;
-                targetType?: string;
-                targetId?: string;
                 action?: string;
-                limit?: string;
+                actor?: string;
                 cursor?: string;
+                limit?: string;
+                targetId?: string;
+                targetType?: string;
             };
             header?: never;
             path?: never;
@@ -2185,9 +2185,9 @@ export interface operations {
     AdminModerationController_list: {
         parameters: {
             query?: {
-                status?: string;
-                limit?: string;
                 cursor?: string;
+                limit?: string;
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -2239,8 +2239,8 @@ export interface operations {
     AdminPayoutsController_listRuns: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path?: never;
@@ -2390,10 +2390,10 @@ export interface operations {
     AdminUsersController_list: {
         parameters: {
             query?: {
+                cursor?: string;
+                limit?: string;
                 query?: string;
                 status?: string;
-                limit?: string;
-                cursor?: string;
             };
             header?: never;
             path?: never;
@@ -2597,9 +2597,9 @@ export interface operations {
     BookingsController_list: {
         parameters: {
             query?: {
-                status?: string;
-                limit?: string;
                 cursor?: string;
+                limit?: string;
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -2829,9 +2829,9 @@ export interface operations {
     NotificationsController_list: {
         parameters: {
             query?: {
-                unread?: string;
-                limit?: string;
                 cursor?: string;
+                limit?: string;
+                unread?: string;
             };
             header?: never;
             path?: never;
@@ -2905,8 +2905,8 @@ export interface operations {
     ReceiptsController_list: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path?: never;
@@ -3004,8 +3004,8 @@ export interface operations {
     OrgsController_listInvoices: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path: {
@@ -3056,8 +3056,8 @@ export interface operations {
     OrgsController_listMembers: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path: {
@@ -3325,8 +3325,8 @@ export interface operations {
     SessionsController_list: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path?: never;
@@ -3672,9 +3672,9 @@ export interface operations {
     TutorPayoutsController_listEarnings: {
         parameters: {
             query?: {
-                status?: string;
-                limit?: string;
                 cursor?: string;
+                limit?: string;
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -3720,8 +3720,8 @@ export interface operations {
     TutorPayoutsController_listPayouts: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path?: never;
@@ -3797,10 +3797,10 @@ export interface operations {
     TutorsController_list: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
-                online?: string;
                 filter?: unknown;
+                limit?: string;
+                online?: string;
             };
             header?: never;
             path?: never;
@@ -3848,8 +3848,8 @@ export interface operations {
     ReviewsController_list: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path: {
@@ -3897,8 +3897,8 @@ export interface operations {
     WalletController_ledger: {
         parameters: {
             query?: {
-                limit?: string;
                 cursor?: string;
+                limit?: string;
             };
             header?: never;
             path?: never;
