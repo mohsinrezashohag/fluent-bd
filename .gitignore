@@ -1,33 +1,69 @@
-# Dependencies
+# ==============================================================================
+# FluentBD — monorepo .gitignore
+# Commit source + config only; keep secrets, local data, and build artifacts OUT
+# so the repo stays lightweight and deploys with a clean `pnpm install && pnpm build`.
+#
+# KEPT intentionally (do NOT add these to the ignore list):
+#   pnpm-lock.yaml · pnpm-workspace.yaml · turbo.json      → reproducible installs/builds
+#   db/migrations/ (Drizzle SQL + meta/journal)            → schema source of truth
+#   openapi/openapi.json                                   → API contract (verified by openapi:check)
+#   every .env.example                                     → config templates (no secrets)
+#   apps/*/next-env.d.ts                                   → needed for a clean fresh-clone typecheck
+#   .github/ · .vscode/extensions.json                     → CI + shared editor recommendations
+# ==============================================================================
+
+# --- Dependencies -------------------------------------------------------------
 node_modules/
+.pnpm-store/
 
-# Build output
-dist/
-build/
-*.tsbuildinfo
-
-# Local dev object storage (LocalFileStorage)
-storage/
-
-# Turborepo
-.next/
-.turbo/
-# Test coverage
-coverage/
-
-# Environment / secrets (never commit — see CLAUDE.md §10)
+# --- Environment / secrets (NEVER commit — CLAUDE.md §10) ---------------------
+# Ignores apps/api/.env and every *.env.local; the .env.example templates are re-included.
 .env
 .env.*
 !.env.example
 
-# Logs
+# --- Local dev object storage (LocalFileStorage — KYC docs + tutor uploads = PII) ---
+storage/
+
+# --- Build output -------------------------------------------------------------
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+
+# --- Caches (Turborepo, ESLint, generic) --------------------------------------
+.turbo/
+.cache/
+.eslintcache
+
+# --- Test / coverage ----------------------------------------------------------
+coverage/
+*.lcov
+
+# --- Deploy providers ---------------------------------------------------------
+.vercel/
+
+# --- Logs ---------------------------------------------------------------------
 *.log
 npm-debug.log*
 pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# OS / editor
+# --- Keys / certificates (never commit) ---------------------------------------
+*.pem
+*.key
+
+# --- Claude Code (share project settings/hooks; keep local overrides out) ------
+.claude/settings.local.json
+
+# --- OS / editor --------------------------------------------------------------
 .DS_Store
+.DS_Store?
+._*
 Thumbs.db
+Desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
